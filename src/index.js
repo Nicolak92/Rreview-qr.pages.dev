@@ -1,4 +1,6 @@
-// Toolzweb Worker: redirects, the Google Maps short-link expander, then the static site.
+// Toolzweb Worker: redirects, the Google Maps short-link expander, the Planner (sign-in + saving), then the static site.
+import {handlePlanner} from './planner.js';
+
 const HOST = 'toolzweb.com';
 const OLD = {'/sign-maker': '/review-sign-maker', '/palette-generator': '/color-palette-generator'};
 const OK_HOSTS = ['maps.app.goo.gl','goo.gl','g.co','google.com','www.google.com','maps.google.com','consent.google.com'];
@@ -27,6 +29,8 @@ async function resolve(input) {
   return {url: url.href};
 }
 
+const secure = res => { const h = new Headers(res.headers); for (const [k, v] of Object.entries(SEC)) h.set(k, v); return new Response(res.body, {status: res.status, statusText: res.statusText, headers: h}); };
+
 export default {
   async fetch(request, env) {
     const u = new URL(request.url);
@@ -39,6 +43,11 @@ export default {
       return Response.redirect(u.toString(), 301);
     }
     if (OLD[u.pathname]) { u.pathname = OLD[u.pathname]; return Response.redirect(u.toString(), 301); }
+    // Planner: sign-in, saving and the app page
+    try {
+      const pr = await handlePlanner(request, env, u);
+      if (pr) return secure(pr);
+    } catch (e) { return json({error: 'Something went wrong. Please try again.'}, 500); }
     if (u.pathname === '/api/resolve') {
       const target = u.searchParams.get('url');
       if (!target) return json({error: 'Missing url.'}, 400);

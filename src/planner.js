@@ -126,7 +126,7 @@ export async function handlePlanner(req, env, u) {
 // ---------------- The page: landing (for visitors and Google) or app (for signed-in users) ----------------
 // The app itself is in the planner-app folder. To make browsers load new versions of those files, raise V.
 // The landing page text is below in LANDING: edit the words freely.
-const V = 2;
+const V = 3;
 const SITE = 'https://toolzweb.com';
 const TITLE = 'Free Kit & Bundle Inventory Planner (BOM) | Toolzweb';
 const DESC = 'Free online stock planner for products sold as kits, bundles and spare parts. See what to order, when you run short and what it costs. Sign in with Google.';
@@ -283,6 +283,7 @@ ${visitor ? SCHEMA.map(ld).join('\n') : ''}
 <script defer src="/app/settings.js?v=${V}"></script>
 <script defer src="/app/core.js?v=${V}"></script>
 <script defer src="/app/items.js?v=${V}"></script>
+<script defer src="/app/import.js?v=${V}"></script>
 <script defer src="/app/kits.js?v=${V}"></script>
 <script defer src="/app/stock.js?v=${V}"></script>
 <script defer src="/app/plan.js?v=${V}"></script>

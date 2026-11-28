@@ -45,3 +45,4 @@ a.tc:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
 
 .signup{min-height:200px}
 .xw .xcta a, .xw .xcta a:visited { color: var(--xacc); }
+.xw { width: min(1400px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); box-sizing: border-box; }

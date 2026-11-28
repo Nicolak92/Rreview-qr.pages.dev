@@ -107,9 +107,14 @@ async function data(req, env) {
 export async function handlePlanner(req, env, u) {
   const p = u.pathname;
   if (p !== '/planner' && !p.startsWith('/api/auth/') && p !== '/api/me' && p !== '/api/planner/data') return null;
-  if (p === '/planner') return new Response(PAGE, {headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
   if (!env.DB) return json({error: 'Database not connected.'}, 500);
   await setup(env.DB);
+  if (p === '/planner') {
+    // Signed-in users go straight to their planner; everyone else (and Google) sees the landing page.
+    let user = null;
+    try { user = await currentUser(req, env); } catch (e) {}
+    return new Response(page(!user), {headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-cache'}});
+  }
   if (p === '/api/auth/login') return login(env);
   if (p === '/api/auth/callback') return callback(req, env, u);
   if (p === '/api/auth/logout') return logout(req, env);
@@ -118,22 +123,163 @@ export async function handlePlanner(req, env, u) {
   return json({error: 'Not found.'}, 404);
 }
 
-// ---------------- The page shell: the app itself is in the planner-app folder ----------------
-// To force browsers to load new versions of the app files, raise V (1, 2, 3...).
-const V = 1;
-const PAGE = `<!DOCTYPE html>
+// ---------------- The page: landing (for visitors and Google) or app (for signed-in users) ----------------
+// The app itself is in the planner-app folder. To make browsers load new versions of those files, raise V.
+// The landing page text is below in LANDING: edit the words freely.
+const V = 2;
+const SITE = 'https://toolzweb.com';
+const TITLE = 'Free Kit & Bundle Inventory Planner (BOM) | Toolzweb';
+const DESC = 'Free online stock planner for products sold as kits, bundles and spare parts. See what to order, when you run short and what it costs. Sign in with Google.';
+
+const FAQ = [
+  ['What is a kit or bundle inventory planner?', 'It is a stock planner for products you sell as a set of parts. You list which parts go into each kit (a bill of materials), and it works out how many of each part you need for the kits you plan to sell, plus any parts you sell on their own.'],
+  ['Is the planner free?', 'Yes. The planner is free to use. You sign in with Google so your data is saved online and stays private to you.'],
+  ['How is the reorder point worked out?', 'Reorder point = average daily sales × (lead time in days + safety stock in days). Average daily sales is your average monthly sales divided by 30.'],
+  ['Does it count stock that is still on the way?', 'Yes. Add up to three shipments of goods in transit and pick the month each one arrives. Each shipment only counts as stock from its arrival month, so the month-by-month shortage stays realistic.'],
+  ['Can I sell the same part in a kit and on its own?', 'Yes. Each part has a loose sales per month figure for spare parts sold on their own. The planner adds them to the kit demand and shows a separate spare-parts shortage.'],
+  ['Does it round orders up to the minimum order quantity?', 'Yes. If a supplier has a minimum order quantity (MOQ), the order is rounded up to the next full MOQ and the order cost is worked out from your purchase price.'],
+  ['Can I use it in Excel?', 'Yes. The Download for Excel button saves your planner as a CSV file that opens in Excel or Google Sheets.'],
+  ['Who can see my data?', 'Only you. Your planner is linked to your Google account. We only use your name and email to sign you in.']
+];
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
+const IMG = name => `${SITE}/app/img/${name}`;
+
+const SCHEMA = [
+  {'@context': 'https://schema.org', '@type': 'WebApplication', name: 'Kit & Bundle Inventory Planner', url: SITE + '/planner',
+    description: DESC, applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true, inLanguage: 'en', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+    screenshot: [IMG('planner-results.webp'), IMG('items.webp'), IMG('kits.webp'), IMG('stock.webp')],
+    featureList: ['Bill of materials for every kit', 'Month-by-month shortage', 'Goods in transit by arrival month', 'Minimum order quantity rounding', 'Reorder point and safety stock', 'Months of stock', 'Export to Excel (CSV)'],
+    publisher: {'@type': 'Organization', name: 'Toolzweb', url: SITE + '/'}},
+  {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))},
+  {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Toolzweb', item: SITE + '/'},
+    {'@type': 'ListItem', position: 2, name: 'Online Sellers & Supply Chain', item: SITE + '/sellers-supply-chain'},
+    {'@type': 'ListItem', position: 3, name: 'Kit & Bundle Inventory Planner', item: SITE + '/planner'}]}
+];
+
+const GBTN = (text) => `<a class="gbtn" href="/api/auth/login"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>${text}</a>`;
+
+const LANDING = `
+<header class="lp-nav"><a class="lp-logo" href="/">Toolzweb</a><nav><a href="/sellers-supply-chain">Seller tools</a><a href="/">All tools</a><a class="btn small" href="/api/auth/login">Sign in</a></nav></header>
+
+<section class="lp-hero">
+  <p class="lp-eyebrow">Free online tool for online sellers</p>
+  <h1>Free Kit &amp; Bundle Inventory Planner</h1>
+  <p class="lp-lead">Plan stock for products you sell as <b>kits, bundles and single spare parts</b>. Tell it what goes into each kit, and see what to order, when you will run short, and what it will cost.</p>
+  <div class="lp-cta">${GBTN('Start free with Google')}<span class="muted">Free · No credit card · Saved online</span></div>
+  <figure class="lp-shot lp-big"><img src="/app/img/planner-results.webp" width="1600" height="390" alt="Kit and bundle inventory planner showing need per kit, supply, order quantity, monthly shortage and stock status in red and green" fetchpriority="high"><figcaption>The Planner screen: one row per part, from kit demand to order quantity and stock health.</figcaption></figure>
+</section>
+
+<section class="lp-sec">
+  <h2>Why a normal stock sheet breaks when you sell kits</h2>
+  <p>When you sell a bundle, one sale uses several parts at once. Some of those parts are in other kits too, and some are sold on their own as spare parts. A simple stock list cannot see that, so you find out you are short of one small part after the kits are already sold.</p>
+  <p>This planner works the way replenishment planners do it in real supply chains: it breaks every kit into its parts (a <b>bill of materials</b>), adds the parts sold on their own, then compares the total need with your stock, open orders and shipments on the way, month by month.</p>
+</section>
+
+<section class="lp-sec">
+  <h2>Who it is for</h2>
+  <div class="lp-grid3">
+    <div class="lp-card"><h3>Etsy and Shopify sellers</h3><p>Gift sets, craft kits, starter packs and bundles built from the same parts.</p></div>
+    <div class="lp-card"><h3>Small product brands</h3><p>Subscription boxes, multipacks and product lines that share packaging or components.</p></div>
+    <div class="lp-card"><h3>Parts and spares sellers</h3><p>Businesses that sell complete kits and also replacement parts on their own.</p></div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <h2>What the planner does</h2>
+  <div class="lp-grid3">
+    <div class="lp-card"><h3>Bill of materials per kit</h3><p>Set how many of each part go into one kit. Change a kit plan and every part updates.</p></div>
+    <div class="lp-card"><h3>Shortage month by month</h3><p>See the month each part runs out, not just the total. Red means short.</p></div>
+    <div class="lp-card"><h3>Goods in transit</h3><p>Up to three shipments, each counted only from the month it arrives.</p></div>
+    <div class="lp-card"><h3>Order quantity and cost</h3><p>Orders round up to the supplier's minimum order quantity, with the total cost.</p></div>
+    <div class="lp-card"><h3>Reorder point and safety stock</h3><p>Worked out from average sales, lead time and safety days for every part.</p></div>
+    <div class="lp-card"><h3>Months of stock</h3><p>How long stock lasts at past sales and at your forecast, in red, amber or green.</p></div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <h2>How it works</h2>
+  <ol class="lp-steps">
+    <li><div><h3>1. Add your parts</h3><p>Part number, supplier, purchase cost, sales price, minimum order quantity, lead time and safety stock. Margin and reorder point are calculated for you.</p></div>
+      <figure class="lp-shot"><img src="/app/img/items.webp" width="1248" height="561" loading="lazy" alt="Items screen with part number, supplier, cost, sales price, margin, minimum order quantity, lead time and reorder point"></figure></li>
+    <li><div><h3>2. Build your kits</h3><p>Type how many of each part go into one kit. The planner shows each kit's parts cost and margin.</p></div>
+      <figure class="lp-shot"><img src="/app/img/kits.webp" width="1248" height="462" loading="lazy" alt="Kits screen showing a bill of materials grid with parts as rows and kits as columns"></figure></li>
+    <li><div><h3>3. Enter stock and shipments</h3><p>Stock on hand, open orders, and what is in each shipment on the way, with its arrival month.</p></div>
+      <figure class="lp-shot"><img src="/app/img/stock.webp" width="1248" height="441" loading="lazy" alt="Stock screen with stock on hand, open orders and three goods-in-transit shipments"></figure></li>
+    <li><div><h3>4. Plan your kit sales</h3><p>Type how many kits you expect to sell each month. The planner shows what to order and when you will run short.</p></div>
+      <figure class="lp-shot"><img src="/app/img/planner-demand.webp" width="1248" height="371" loading="lazy" alt="Monthly kit sales plan with a tick box to include each month"></figure></li>
+  </ol>
+</section>
+
+<section class="lp-sec">
+  <h2>How the planner calculates what to order</h2>
+  <ul class="lp-math">
+    <li><b>Need per part</b> = (parts per kit × kits planned, for every kit) + loose spare-part sales.</li>
+    <li><b>Total future stock</b> = stock on hand + open orders + goods in transit.</li>
+    <li><b>To order</b> = need − total future stock, rounded up to the minimum order quantity.</li>
+    <li><b>Short by end of month</b> = need up to that month − (stock + open orders + shipments arrived by then).</li>
+    <li><b>Reorder point</b> = average daily sales × (lead time + safety stock days).</li>
+    <li><b>Months of stock</b> = stock on hand ÷ average monthly sales.</li>
+  </ul>
+  <p class="muted">Built by a supply chain replenishment planner, based on the spreadsheet method used at work to restock kits and spare parts.</p>
+</section>
+
+<section class="lp-sec">
+  <h2>Frequently asked questions</h2>
+  ${FAQ.map(([q, a]) => `<details class="lp-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+</section>
+
+<section class="lp-sec lp-final">
+  <h2>Start planning your kit stock</h2>
+  <p>Free, private to you, and it comes with example data so you can see how it works first.</p>
+  ${GBTN('Start free with Google')}
+</section>
+
+<section class="lp-sec">
+  <h2>More free tools for sellers</h2>
+  <ul class="lp-links">
+    <li><a href="/reorder-point-calculator">Reorder Point &amp; Safety Stock Calculator</a></li>
+    <li><a href="/landed-cost-calculator">Landed Cost Calculator</a></li>
+    <li><a href="/marketplace-fee-profit-calculator">Marketplace Fee &amp; Profit Calculator</a></li>
+    <li><a href="/container-load-calculator">Container Load Calculator</a></li>
+    <li><a href="/volumetric-weight-calculator">Volumetric Weight Calculator</a></li>
+  </ul>
+</section>
+
+<footer class="lp-foot">&copy; ${new Date().getFullYear()} Toolzweb · <a href="/">Free online tools</a> · <a href="/blog/">Blog</a></footer>
+`;
+
+function page(visitor) {
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kit & Bundle Stock Planner | Toolzweb</title>
-<meta name="description" content="Plan stock for kits, bundles and spare parts: what to order, when you run short and what it costs. Free, sign in with Google.">
-<meta name="robots" content="noindex">
+<title>${esc(TITLE)}</title>
+<meta name="description" content="${esc(DESC)}">
+<link rel="canonical" href="${SITE}/planner">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Toolzweb">
+<meta property="og:title" content="${esc(TITLE)}">
+<meta property="og:description" content="${esc(DESC)}">
+<meta property="og:url" content="${SITE}/planner">
+<meta property="og:image" content="${IMG('og-planner.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${IMG('og-planner.png')}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/app/style.css?v=${V}">
+${visitor ? SCHEMA.map(ld).join('\n') : ''}
 <script defer src="/app/settings.js?v=${V}"></script>
 <script defer src="/app/core.js?v=${V}"></script>
 <script defer src="/app/items.js?v=${V}"></script>
@@ -142,6 +288,7 @@ const PAGE = `<!DOCTYPE html>
 <script defer src="/app/plan.js?v=${V}"></script>
 </head>
 <body>
-<div class="wrap" id="app"><p class="muted">Loading...</p></div>
+<div class="wrap${visitor ? ' lp' : ''}" id="app">${visitor ? LANDING : '<p class="muted">Loading your planner...</p>'}</div>
 </body>
 </html>`;
+}

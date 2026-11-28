@@ -40,13 +40,14 @@
         <div class="chip">Parts to order: <b>${'<span data-c="t|x|toOrder"></span>'}</b></div>
         <div class="chip">Urgent (short now): <b><span data-c="t|x|urgent"></span></b></div>
         <div class="chip">Total order cost: <b><span data-c="t|x|orderCost"></span></b></div>
-        <button class="btn ghost" data-act="exportCsv">Download for Excel (CSV)</button></div>`;
+        <button class="btn ghost" data-act="exportCsv">Download for Excel (CSV)</button></div>
+        ${P.filterBar()}`;
 
       // --- results table: blocks with a gap between each
       const bl = blocks();
       const top = `<tr><th class="gap" colspan="3" style="background:none"></th>${bl.map(b => `${P.gap(true)}<th class="blk" colspan="${b.cols.length}">${P.esc(b.title)}</th>`).join('')}</tr>`;
       const head = `<tr>${P.idHead()}${bl.map(b => P.gap(true) + b.cols.map(c => `<th>${P.esc(c.label)}</th>`).join('')).join('')}</tr>`;
-      const rows = d.items.map((it, i) => `<tr>${P.idCells(it, i)}${bl.map(b => P.gap() + b.cols.map(c => P.cc('i', it.id, c.key)).join('')).join('')}</tr>`).join('');
+      const rows = d.items.map((it, i) => `<tr data-item="${it.id}">${P.idCells(it, i)}${bl.map(b => P.gap() + b.cols.map(c => P.cc('i', it.id, c.key)).join('')).join('')}</tr>`).join('');
 
       return demand + `<div class="card"><h2>What to order, and when you run short</h2>${chips}
         <div class="scroll"><table class="t">${top}${head}${rows}</table></div>

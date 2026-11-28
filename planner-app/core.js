@@ -51,6 +51,41 @@
   P.idCells = (it, i) => `<td class="sticky s0 muted">${i + 1}</td><td class="sticky s1 l"><b>${esc(it.part)}</b></td><td class="l">${esc(it.desc)}</td>`;
   P.empty = text => `<div class="card muted">${text}</div>`;
 
+  // ---------- filters (search + supplier + status), shared by Items and Planner ----------
+  P.filter = {q: '', supplier: '', status: ''};
+  P.filterBar = () => {
+    const sups = [...new Set(P.data.items.map(it => (it.supplier || '').trim()).filter(Boolean))].sort();
+    const f = P.filter;
+    return `<div class="filters">
+      <input type="search" data-f="q" placeholder="Search part, description or supplier" value="${esc(f.q)}">
+      <select data-f="supplier"><option value="">All suppliers</option>${sups.map(s => `<option ${s === f.supplier ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      <select data-f="status"><option value="">All statuses</option>${['Urgent', 'Order', 'OK'].map(s => `<option ${s === f.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <span class="muted" id="fcount"></span>
+      <button class="btn small ghost" data-act="clearFilter" id="fclear" style="display:none">Clear filters</button>
+    </div>`;
+  };
+  // Hide rows that don't match. Runs when the filter changes or a screen is drawn,
+  // not while typing in a row, so a row never vanishes while you are editing it.
+  P.applyFilter = () => {
+    const f = P.filter, q = f.q.trim().toLowerCase();
+    let shown = 0, total = 0;
+    document.querySelectorAll('tr[data-item]').forEach(tr => {
+      const it = P.data.items.find(x => x.id === tr.dataset.item);
+      if (!it) return;
+      total++;
+      const st = P.res && P.res.items[it.id] ? P.res.items[it.id].status : '';
+      const ok = (!q || [it.part, it.desc, it.supplier].some(v => String(v || '').toLowerCase().includes(q)))
+        && (!f.supplier || (it.supplier || '').trim() === f.supplier)
+        && (!f.status || st === f.status);
+      tr.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    const c = document.getElementById('fcount');
+    if (c) c.textContent = shown === total ? '' : `Showing ${shown} of ${total}`;
+    const b = document.getElementById('fclear');
+    if (b) b.style.display = f.q || f.supplier || f.status ? '' : 'none';
+  };
+
   // ---------- data ----------
   P.monthName = i => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + i); return d.toLocaleString('en', {month: 'short', year: '2-digit'}); };
 
@@ -212,20 +247,24 @@
       </div>
       ${P.data.example ? `<div class="note">This is example data so you can see how it works. <button class="btn small" data-act="startEmpty">Start with an empty planner</button></div>` : ''}
       <div class="tabs">${P.screens.map(s => `<button class="tab ${s.id === scr.id ? 'on' : ''}" data-tab="${s.id}">${esc(s.title)}</button>`).join('')}</div>
+      <div id="flash" class="flash"></div>
       <div id="screen">${scr.render()}</div>`;
     P.refresh();
+    P.applyFilter();
+    if (P.flash) { const fl = document.getElementById('flash'); if (fl) fl.textContent = P.flash; P.flash = ''; }
   };
 
   function wire() {
     const app = document.getElementById('app');
     app.addEventListener('input', e => {
+      if (e.target.dataset.f) { P.filter[e.target.dataset.f] = e.target.value; P.applyFilter(); return; }
       const p = e.target.dataset.p; if (!p) return;
       const t = e.target;
       setValue(p, t.type === 'checkbox' ? t.checked : t.type === 'number' ? (t.value === '' ? '' : num(t.value)) : t.value);
       if (P.data.example) P.data.example = false;
       P.refresh(); P.save();
     });
-    app.addEventListener('change', e => { if (e.target.dataset.rr) P.render(); else if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') P.refresh(); });
+    app.addEventListener('change', e => { if (e.target.dataset.f) return; if (e.target.dataset.rr) P.render(); else if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') P.refresh(); });
     app.addEventListener('click', e => {
       const tab = e.target.closest('[data-tab]');
       if (tab) { current = tab.dataset.tab; location.hash = current; P.render(); return; }
@@ -240,6 +279,7 @@
     P.data = ensure(blank()); P.save(); P.render();
   };
   P.changed = () => { P.data.example = false; P.save(); P.render(); };
+  P.actions.clearFilter = () => { P.filter = {q: '', supplier: '', status: ''}; P.render(); };
 
   // ---------- start ----------
   async function start() {

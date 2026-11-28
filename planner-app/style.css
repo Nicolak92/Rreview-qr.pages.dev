@@ -115,3 +115,14 @@ table.t { border-collapse: separate; border-spacing: 0; white-space: nowrap; }
   .lp-links { columns: 1; }
   .lp-lead { font-size: 16px; }
 }
+
+/* Filters, import panel, messages */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.filters input, .filters select { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: 14px Arial, sans-serif; }
+.filters input[type=search] { min-width: 260px; flex: 1 1 260px; max-width: 420px; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.import { background: var(--block); }
+.import textarea { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 13px monospace; }
+.btn:disabled { opacity: .5; cursor: default; }
+.flash:empty { display: none; }
+.flash { background: var(--good); color: var(--good-text); padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }

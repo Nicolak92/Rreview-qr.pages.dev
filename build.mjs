@@ -171,6 +171,7 @@ if (hasBlog) {
   for (const f of fs.readdirSync(path.join(root, 'blog'))) if (f.endsWith('.html') && f !== 'index.html') sitemap.push('/blog/' + f.slice(0, -5));
 }
 if (fs.existsSync(PINS_TMP)) { fs.cpSync(PINS_TMP, path.join(OUT, 'pins'), {recursive: true}); fs.rmSync(PINS_TMP, {recursive: true, force: true}); }
+if (fs.existsSync(path.join(root, 'planner-app'))) fs.cpSync(path.join(root, 'planner-app'), path.join(OUT, 'app'), {recursive: true});
 // ---- 404, sitemap, robots
 write('404.html', head({title: `Page not found | ${S.name}`, desc: 'This page could not be found.', p: '/404', noindex: true})
   + nav() + hero('404', 'Page not found', 'That page does not exist. Pick a tool below.', true)

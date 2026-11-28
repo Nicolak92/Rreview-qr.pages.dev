@@ -1,92 +1,210 @@
 <!--CSS-->
-.t .field{width:100%;flex:none}
-.t label{display:block;margin:14px 0 6px;font-size:14px}.t label:first-child{margin-top:0}
-.g2,.g3{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.seg button{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:#0b5cff;border-color:#0b5cff;color:#fff}
-.seg button:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--code)}
-.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mute)}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-.tb th,.tb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-.tb th{font-size:12px;color:var(--mute);font-weight:600}
-.tb td:not(:first-child),.tb th:not(:first-child){text-align:right}
-.tb tr.tot td{font-weight:700;border-top:2px solid var(--line)}
-.wrapx{overflow-x:auto}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px;font-size:14px}
+/* Shared Toolzweb calculator look (same as the planner). Colours for light and dark mode. */
+.xw{--xin:#fffbe6;--xinl:#e3cf6e;--xhd:#07142e;--xbad:#f8d0d0;--xbadt:#8f1d1d;--xwarn:#ffe9b3;--xwarnt:#6b4a00;--xgood:#d3f0d6;--xgoodt:#1b5e20;--xblk:#eef3fc;--xacc:#0b5cff}
+@media(prefers-color-scheme:dark){.xw{--xin:#2b2a1c;--xinl:#6b6234;--xhd:#22325a;--xbad:#5a1f24;--xbadt:#ffd0d0;--xwarn:#4d3d12;--xwarnt:#ffe2a0;--xgood:#1c3f24;--xgoodt:#c4f2ca;--xblk:#1c2a48;--xacc:#5b9bff}}
+.xw p.xlead{margin:0 0 6px;color:var(--mute)}
+.xw h3{font-size:16px;margin:22px 0 8px}
+.xw h3:first-child{margin-top:0}
+.xw .xstep{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--xacc);color:#fff;font-size:13px;margin-right:8px}
+.xw .xseg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.xw .xseg button{font:600 13px 'Poppins',sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.xw .xseg button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.xw .xseg button[aria-pressed=true]{border-color:var(--xacc);box-shadow:0 0 0 1px var(--xacc) inset}
+.xw .xseg button:focus-visible,.xw .xbtn:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
+.xw .xsc{overflow-x:auto;margin:8px 0;border-radius:10px}
+.xw table.xt{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;min-width:100%}
+.xw .xt th{background:var(--xhd);color:#fff;font-weight:600;font-size:12px;padding:8px;text-align:center;white-space:normal;vertical-align:bottom;min-width:70px}
+.xw .xt th.xl,.xw .xt td.xl{text-align:left}
+.xw .xt th small{display:block;font-weight:400;opacity:.8}
+.xw .xt td{padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.xw .xt tr.xtot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;padding:8px 6px}
+.xw .xt .xgap{min-width:10px;width:10px;padding:0;border:0;background:transparent}
+.xw .xt input,.xw .xt select,.xw .xin{width:100%;min-width:64px;background:var(--xin);color:var(--ink);border:1px solid var(--xinl);border-radius:6px;padding:6px;font:13px Arial,sans-serif;text-align:center;box-sizing:border-box}
+.xw .xt input.xtxt{text-align:left;min-width:140px}
+.xw .xt input[type=checkbox]{width:18px;min-width:18px;height:18px}
+.xw .xin{width:auto;min-width:90px;text-align:left}
+.xw .xdel{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.xw .xdel:hover{color:#d93636}
+.xw .xbtn{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:8px;border:0;background:var(--xacc);color:#fff;cursor:pointer}
+.xw .xbtn.xgh{background:var(--xblk);color:var(--ink)}
+.xw .xrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.xw .xrow label{display:flex;gap:6px;align-items:center;font-size:14px}
+.xw .xkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.xw .xkpi div{border-radius:12px;padding:12px 14px;background:var(--xblk)}
+.xw .xkpi b{display:block;font-size:22px;line-height:1.2}
+.xw .xkpi span{font-size:12px;color:var(--mute)}
+.xw .xbad{background:var(--xbad)!important;color:var(--xbadt)!important;font-weight:700}
+.xw .xwarn{background:var(--xwarn)!important;color:var(--xwarnt)!important;font-weight:600}
+.xw .xgood{background:var(--xgood)!important;color:var(--xgoodt)!important;font-weight:600}
+.xw .xmsgs{list-style:none;padding:0;margin:10px 0}
+.xw .xmsgs li{padding:9px 12px;border-radius:10px;margin-bottom:6px;font-size:14px}
+.xw .xnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+.xw details.xterms{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.xw details.xterms summary{font-weight:600;cursor:pointer}
+.xw dl.xdl{margin:8px 0 0;font-size:14px}
+.xw dl.xdl dt{font-weight:600;margin-top:8px}
+.xw dl.xdl dd{margin:2px 0 0;color:var(--mute)}
+.xw .xcta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--xblk);border-radius:12px;padding:12px 16px;margin-top:14px}
+.xw .xcta a{font-weight:600}
+.xw .xterm{background:var(--xblk);border-radius:12px;padding:12px 16px;margin:8px 0;font-size:14px}
+.xw .xterm b{font-size:15px}
+.xw .xwho{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.xw .w-you{background:var(--xwarn);color:var(--xwarnt)}
+.xw .w-incl{background:var(--xgood);color:var(--xgoodt)}
+.xw .w-part{background:var(--xwarn);color:var(--xwarnt)}
+.xw .w-na{background:var(--xblk);color:var(--mute)}
+.xw .xt td.xamt{min-width:120px}
+.xw .xt td small{display:block;color:var(--mute);font-weight:400;white-space:normal;max-width:320px}
+.xw select.xin{min-width:0;max-width:100%}
+.xw .xrow label{flex-wrap:wrap;max-width:100%;min-width:0}
+.xw #base{width:100%;max-width:420px}
+.xw .xrate{display:flex;gap:6px;align-items:center;justify-content:center}
+.xw .xrate input{width:80px}
 <!--MARKUP-->
-<section class="card t">
-  <div class="g3">
-    <div><label for="cu">Currency symbol</label><input id="cu" class="field" type="text" value="$" maxlength="4"></div>
-    <div><label for="uc">Unit cost</label><input id="uc" class="field" type="number" step="any" min="0" inputmode="decimal" value="5"></div>
-    <div><label for="qy">Quantity (units)</label><input id="qy" class="field" type="number" step="any" min="1" inputmode="decimal" value="1000"></div>
-    <div><label for="fr">Freight (total)</label><input id="fr" class="field" type="number" step="any" min="0" inputmode="decimal" value="800"></div>
-    <div><label for="ins">Insurance (total)</label><input id="ins" class="field" type="number" step="any" min="0" inputmode="decimal" value="30"></div>
-    <div><label for="dty">Import duty rate (%)</label><input id="dty" class="field" type="number" step="any" min="0" inputmode="decimal" value="5"></div>
-    <div><label for="vat">VAT / GST rate (%)</label><input id="vat" class="field" type="number" step="any" min="0" inputmode="decimal" value="0"></div>
-    <div><label for="bro">Brokerage and customs fees</label><input id="bro" class="field" type="number" step="any" min="0" inputmode="decimal" value="150"></div>
-    <div><label for="oth">Port, inland transport, other</label><input id="oth" class="field" type="number" step="any" min="0" inputmode="decimal" value="200"></div>
+<section class="card xw" id="lc">
+  <p class="xlead">Find the <b>real cost of each product once it reaches you</b>: supplier price plus shipping, insurance, import duty, taxes and fees. Start with the Incoterm on your supplier's quote, and the tool shows which costs are already in the price.</p>
+
+  <h3><span class="xstep">1</span>Your supplier's price</h3>
+  <div class="xrow">
+    <label>Currency <input class="xin" id="cu" type="text" maxlength="4" style="min-width:60px;width:70px"></label>
+    <label>Price per unit <input class="xin" id="uc" type="number" step="any" min="0" style="width:110px"></label>
+    <label>Quantity <input class="xin" id="qy" type="number" step="any" min="1" style="width:110px"></label>
   </div>
-  <label for="base">Duty is calculated on</label>
-  <select id="base" class="field"><option value="cif">Goods + freight + insurance (CIF, used by many countries)</option><option value="fob">Goods only (FOB, used by some countries)</option></select>
-  <label class="chk"><input type="checkbox" id="rc" checked> I can reclaim VAT / GST (leave it out of my cost)</label>
-  <label for="sp">Your selling price per unit (optional)</label>
-  <input id="sp" class="field" type="number" step="any" min="0" inputmode="decimal" value="15">
-</section>
-<section class="card t">
-  <div class="kpi" id="kpi"></div>
-  <div class="wrapx"><table class="tb" id="tb"></table></div>
-  <div class="actions" style="margin-top:14px"><button id="cp" class="btn blue" type="button">Copy summary</button></div>
-  <div id="msg" role="status" aria-live="polite"></div>
-  <p class="note">Rules differ by country and product. Check the duty rate for your product code and the customs value rule for your country.</p>
+
+  <h3><span class="xstep">2</span>The Incoterm on your quote</h3>
+  <p class="xnote" style="margin:0 0 6px">It's the three letters next to the price, like "FOB Shanghai" or "EXW". Not sure? Ask your supplier, or choose EXW to add every cost yourself.</p>
+  <select class="xin" id="ic"></select>
+  <div class="xterm" id="icx"></div>
+
+  <h3><span class="xstep">3</span>Costs you still pay</h3>
+  <p class="xnote" style="margin:0 0 4px">Only fill in the yellow boxes. Costs marked "In supplier price" are already included.</p>
+  <div class="xrow"><label>Your country charges duty on <select class="xin" id="base">
+    <option value="cif">goods + shipping + insurance (most countries, e.g. EU, UK)</option>
+    <option value="fob">goods only (e.g. USA, Canada, Australia)</option></select></label></div>
+  <div class="xsc"><table class="xt" id="tb"></table></div>
+
+  <h3><span class="xstep">4</span>Result</h3>
+  <div class="xrow"><label>Your selling price per unit (optional) <input class="xin" id="sp" type="number" step="any" min="0" style="width:110px"></label></div>
+  <div class="xkpi" id="kpi"></div>
+  <ul class="xmsgs" id="msgs"></ul>
+  <div class="xrow"><button type="button" class="xbtn xgh" id="cp">Copy summary</button><span id="msg" role="status" aria-live="polite" class="xnote" style="margin:0"></span></div>
+  <p class="xnote">Duty rates depend on your product's HS code and your country, and each country has its own customs value rules. Check with your customs broker or your government's tariff website. Your numbers are saved in this browser only.</p>
+
+  <details class="xterms"><summary>What do these words mean?</summary>
+    <dl class="xdl">
+      <dt>Landed cost</dt><dd>Everything you pay to get a product to your door, divided by the number of units.</dd>
+      <dt>Incoterms</dt><dd>Standard trade terms (Incoterms 2020) that say which costs and risks the supplier covers and which you cover.</dd>
+      <dt>Customs value</dt><dd>The amount import duty is worked out on. Most countries use goods + shipping + insurance (CIF). Some use goods only (FOB).</dd>
+      <dt>Import duty</dt><dd>A tax on imported goods, usually a percentage of the customs value. The rate depends on the product's HS code.</dd>
+      <dt>VAT / GST</dt><dd>Sales tax charged on imports, usually on customs value + duty. Registered businesses can often reclaim it.</dd>
+      <dt>Customs clearance / broker</dt><dd>The fee for preparing the import paperwork and clearing customs.</dd>
+      <dt>Terminal / port charges</dt><dd>Fees at the arrival port or airport for unloading and handling, often called THC.</dd>
+    </dl>
+  </details>
+  <div class="xcta"><span>Shipping by container? Check how much fits.</span><a href="/container-load-calculator">Container Load Calculator &rarr;</a></div>
 </section>
 <!--GUIDE-->
 <h2>How to calculate landed cost</h2>
 <ol>
-  <li>Enter your unit cost and quantity.</li>
-  <li>Add freight, insurance, duty, VAT or GST, and other fees.</li>
-  <li>Read the landed cost per unit and the cost breakdown.</li>
-  <li>Add your selling price to see profit and margin per unit.</li>
+  <li>Enter your supplier's price per unit and the quantity.</li>
+  <li>Choose the Incoterm from the quote. The tool shows which costs are already in the price.</li>
+  <li>Fill in only the costs you still pay: shipping, insurance, port charges, customs fees, duty and tax.</li>
+  <li>Read the landed cost per unit, and add your selling price to see profit and margin.</li>
 </ol>
 <h2>What is landed cost?</h2>
-<p>Landed cost is the full price of getting a product to your door. It is the product cost plus freight, insurance, import duty, taxes, customs fees and other costs. Knowing it stops you from pricing too low.</p>
+<p>Landed cost is the full price of getting a product to your door. It is the product cost plus freight, insurance, import duty, taxes, customs fees and delivery. Knowing it stops you from pricing too low.</p>
+<h2>Incoterms in plain English</h2>
+<ul>
+  <li><b>EXW</b>: you pay everything from the supplier's door.</li>
+  <li><b>FCA, FAS, FOB</b>: the supplier gets the goods to the carrier or port; you pay the main shipping and everything after.</li>
+  <li><b>CFR, CIF, CPT, CIP</b>: the supplier also pays the main shipping (and insurance for CIF and CIP); you pay costs on arrival.</li>
+  <li><b>DAP, DPU</b>: the supplier delivers to your place; you pay import customs, duty and tax.</li>
+  <li><b>DDP</b>: the supplier pays everything, including duty and tax.</li>
+</ul>
 <h2>Common mistakes</h2>
 <ul>
   <li>Using only the supplier price and forgetting freight and duty</li>
+  <li>Adding freight twice when the price already includes it (CFR, CIF, CPT, CIP)</li>
   <li>Using the wrong customs value rule for your country</li>
   <li>Counting VAT or GST as a cost when you can reclaim it</li>
-  <li>Forgetting port, broker and delivery fees</li>
 </ul>
 <!--FAQ-->
 <details><summary>Is the landed cost calculator free?</summary><p>Yes. Use it as often as you like, with no sign-up.</p></details>
-<details><summary>What is included in landed cost?</summary><p>Product cost, freight, insurance, import duty, taxes that you cannot reclaim, customs and broker fees, and delivery or handling costs.</p></details>
-<details><summary>How is import duty calculated?</summary><p>Duty is a percentage of the customs value. Many countries use goods + freight + insurance (CIF). Some use goods only (FOB). Choose the rule that applies to you.</p></details>
+<details><summary>What is included in landed cost?</summary><p>Product cost, freight, insurance, import duty, taxes that you cannot reclaim, customs and broker fees, port charges and delivery to your door.</p></details>
+<details><summary>What is an Incoterm?</summary><p>A standard three-letter trade term, like FOB or CIF, that says which costs the supplier pays and which you pay. Choose the one on your quote and the calculator shows which costs are already included.</p></details>
+<details><summary>What is the difference between FOB and CIF?</summary><p>With FOB the supplier pays until the goods are loaded on the ship; you pay the sea freight and insurance. With CIF the supplier also pays the sea freight and insurance to your port.</p></details>
+<details><summary>How is import duty calculated?</summary><p>Duty is a percentage of the customs value. Many countries use goods + freight + insurance (CIF). Some, like the USA, Canada and Australia, use goods only (FOB). Choose the rule that applies to you.</p></details>
 <details><summary>Should I include VAT or GST?</summary><p>Only if you cannot reclaim it. Businesses that can reclaim import VAT or GST should leave it out of their cost.</p></details>
 <details><summary>Can I use any currency?</summary><p>Yes. Use one currency for every field and change the symbol at the top.</p></details>
 <!--TAIL-->
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
-function calc(o){var goods=o.uc*o.qy,cv=o.base==='cif'?goods+o.fr+o.ins:goods,duty=cv*o.dty/100,vat=(cv+duty)*o.vat/100,vc=o.reclaim?0:vat,total=goods+o.fr+o.ins+duty+vc+o.bro+o.oth;
- return {goods:goods,fr:o.fr,ins:o.ins,duty:duty,vat:vat,vc:vc,bro:o.bro,oth:o.oth,total:total,unit:o.qy?total/o.qy:0}}
-function fmt(x){return x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+var $=function(i){return document.getElementById(i)},root=$('lc'),KEY='tw_lc_v2';
+// Incoterms 2020: who pays each cost. you = you pay it, incl = in the supplier's price, part = partly, na = not needed
+var IC={
+ EXW:['Ex Works','You collect the goods from the supplier’s place and pay for everything after that.',{orig:'you',frt:'you',ins:'you',dest:'you',clr:'you',duty:'you',del:'you'}],
+ FCA:['Free Carrier','The supplier clears the goods for export and hands them to your carrier. You pay the main shipping and everything after.',{orig:'part',frt:'you',ins:'you',dest:'you',clr:'you',duty:'you',del:'you'}],
+ FAS:['Free Alongside Ship','The supplier brings the goods next to the ship at their port. You pay loading, shipping and everything after.',{orig:'part',frt:'you',ins:'you',dest:'you',clr:'you',duty:'you',del:'you'}],
+ FOB:['Free On Board','The supplier pays until the goods are loaded on the ship at their port. You pay the sea freight and everything after.',{orig:'incl',frt:'you',ins:'you',dest:'you',clr:'you',duty:'you',del:'you'}],
+ CFR:['Cost and Freight','The supplier pays the sea freight to your port. You pay insurance, arrival port charges, customs, duty and delivery.',{orig:'incl',frt:'incl',ins:'you',dest:'you',clr:'you',duty:'you',del:'you'}],
+ CIF:['Cost, Insurance and Freight','The supplier pays sea freight and basic insurance to your port. You pay arrival port charges, customs, duty and delivery.',{orig:'incl',frt:'incl',ins:'incl',dest:'you',clr:'you',duty:'you',del:'you'}],
+ CPT:['Carriage Paid To','The supplier pays the main shipping to a named place in your country. You pay insurance and costs after that place.',{orig:'incl',frt:'incl',ins:'you',dest:'you',clr:'you',duty:'you',del:'you'}],
+ CIP:['Carriage and Insurance Paid To','Like CPT, and the supplier also pays insurance.',{orig:'incl',frt:'incl',ins:'incl',dest:'you',clr:'you',duty:'you',del:'you'}],
+ DAP:['Delivered At Place','The supplier delivers to your place, ready to unload. You pay import customs, duty and tax (and unloading).',{orig:'incl',frt:'incl',ins:'na',dest:'incl',clr:'you',duty:'you',del:'incl'}],
+ DPU:['Delivered at Place Unloaded','Like DAP, and the supplier also unloads the goods. You pay import customs, duty and tax.',{orig:'incl',frt:'incl',ins:'na',dest:'incl',clr:'you',duty:'you',del:'incl'}],
+ DDP:['Delivered Duty Paid','The supplier pays everything, including import duty and tax. The price is your landed cost, apart from any other costs.',{orig:'incl',frt:'incl',ins:'na',dest:'incl',clr:'incl',duty:'incl',del:'incl'}]};
+var ROWS=[['orig','Pickup, export customs and loading','in the supplier’s country'],['frt','Main shipping (sea, air or road)','to your country'],['ins','Cargo insurance','often about 0.3 to 0.5% of the value'],
+ ['dest','Arrival port or terminal charges','unloading and handling (THC)'],['clr','Import customs clearance and broker','paperwork and customs fees'],['duty','Import duty','% of the customs value'],['vat','Import VAT / GST','% of customs value + duty'],
+ ['del','Delivery to your door','from the port to your warehouse'],['oth','Other costs','inspection, storage, bank fees...']];
+var WHO={you:['You pay','w-you'],incl:['In supplier price','w-incl'],part:['Partly you','w-part'],na:['Not needed','w-na']};
+var S={cu:'$',uc:5,qy:1000,ic:'FOB',base:'cif',sp:15,v:{orig:'',frt:800,ins:30,dest:120,clr:150,duty:5,vat:0,del:200,oth:''},rc:true};
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.v)S=sv}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function num(v){var x=parseFloat(v);return isFinite(x)&&x>0?x:0}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m(x){return (x<0?'-':'')+(S.cu||'')+Math.abs(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function who(k){var t=IC[S.ic][2];if(k==='vat')return t.duty;if(k==='oth')return 'you';return t[k]}
+function pays(k){var w=who(k);return w==='you'||w==='part'}
+function calc(){var goods=num(S.uc)*(num(S.qy)||1),a={};['orig','frt','ins','dest','clr','del','oth'].forEach(function(k){a[k]=pays(k)?num(S.v[k]):0});
+ var cv=goods+a.orig+(S.base==='cif'?a.frt+a.ins:0),duty=pays('duty')?cv*num(S.v.duty)/100:0,vat=pays('vat')?(cv+duty)*num(S.v.vat)/100:0,vc=S.rc?0:vat;
+ var total=goods+a.orig+a.frt+a.ins+a.dest+a.clr+duty+vc+a.del+a.oth;
+ return {goods:goods,a:a,cv:cv,duty:duty,vat:vat,vc:vc,total:total,unit:total/(num(S.qy)||1)}}
+function draw(){
+ $('cu').value=S.cu;$('uc').value=S.uc;$('qy').value=S.qy;$('base').value=S.base;$('sp').value=S.sp;
+ $('ic').innerHTML=Object.keys(IC).map(function(k){return '<option value="'+k+'"'+(k===S.ic?' selected':'')+'>'+k+' – '+IC[k][0]+'</option>'}).join('');
+ $('icx').innerHTML='<b>'+S.ic+' ('+IC[S.ic][0]+')</b><br>'+IC[S.ic][1];
+ $('tb').innerHTML='<tr><th class="xl">Cost</th><th>Who pays</th><td class="xgap"></td><th>Amount for the whole order</th><th>Share of landed cost</th></tr>'+ROWS.map(function(r){var k=r[0],w=who(k),W=WHO[w],inp;
+  if(!pays(k))inp='<span class="xnote">'+(w==='na'?'Supplier carries the risk':'Included')+'</span>';
+  else if(k==='duty')inp='<div class="xrate"><input data-k="duty" type="number" step="any" min="0" value="'+esc(S.v.duty)+'"> % = <b data-o="duty"></b></div>';
+  else if(k==='vat')inp='<div class="xrate"><input data-k="vat" type="number" step="any" min="0" value="'+esc(S.v.vat)+'"> % = <b data-o="vat"></b></div><label class="xnote" style="display:block;margin-top:4px"><input type="checkbox" id="rc" '+(S.rc?'checked':'')+' style="width:auto;min-width:0"> I can reclaim it (leave it out)</label>';
+  else inp='<input data-k="'+k+'" type="number" step="any" min="0" inputmode="decimal" value="'+esc(S.v[k])+'">';
+  return '<tr><td class="xl"><b>'+r[1]+'</b><small>'+r[2]+(w==='part'?'. Your supplier covers export customs; you may still pay loading or terminal fees.':'')+'</small></td><td><span class="xwho '+W[1]+'">'+W[0]+'</span></td><td class="xgap"></td><td class="xamt">'+inp+'</td><td data-o="sh_'+k+'"></td></tr>'}).join('')+
+  '<tr><td class="xl"><b>Supplier price</b><small>'+esc(S.qy)+' units x '+m(num(S.uc))+'</small></td><td><span class="xwho w-incl">Supplier</span></td><td class="xgap"></td><td data-o="goods"></td><td data-o="sh_goods"></td></tr>'+
+  '<tr class="xtot"><td class="xl">Total landed cost</td><td></td><td class="xgap"></td><td data-o="total"></td><td>100%</td></tr>';
+ results()}
 var last='';
-function render(){var cu=$('cu').value||'',o={uc:n('uc'),qy:n('qy')||1,fr:n('fr'),ins:n('ins'),dty:n('dty'),vat:n('vat'),bro:n('bro'),oth:n('oth'),base:$('base').value,reclaim:$('rc').checked},r=calc(o),sp=n('sp');
- var rows=[['Goods',r.goods],['Freight',r.fr],['Insurance',r.ins],['Import duty',r.duty],[o.reclaim?'VAT / GST (reclaimed, not counted)':'VAT / GST',r.vc],['Brokerage and customs fees',r.bro],['Port, inland transport, other',r.oth]];
- var k='<div><b>'+cu+fmt(r.unit)+'</b><span>Landed cost per unit</span></div><div><b>'+cu+fmt(r.total)+'</b><span>Total landed cost</span></div><div><b>'+cu+fmt(r.duty+r.vc)+'</b><span>Duty and taxes</span></div><div><b>+'+(r.goods?Math.round((r.total/r.goods-1)*1000)/10:0)+'%</b><span>Above goods price</span></div>';
- var s=last='Landed cost per unit: '+cu+fmt(r.unit)+'\nTotal landed cost: '+cu+fmt(r.total)+'\n';
- if(sp>0){var pr=sp-r.unit,mg=pr/sp*100;k+='<div><b>'+cu+fmt(pr)+'</b><span>Profit per unit</span></div><div><b>'+(Math.round(mg*10)/10)+'%</b><span>Gross margin</span></div>';last+='Selling price: '+cu+fmt(sp)+'\nProfit per unit: '+cu+fmt(pr)+' ('+(Math.round(mg*10)/10)+'% margin)\n'}
+function results(){var r=calc(),q=function(k){return root.querySelector('[data-o="'+k+'"]')},sp=num(S.sp),msgs=[];
+ if(q('duty'))q('duty').textContent=m(r.duty);if(q('vat'))q('vat').textContent=m(r.vat);
+ q('goods').textContent=m(r.goods);q('total').textContent=m(r.total);
+ var amt={goods:r.goods,orig:r.a.orig,frt:r.a.frt,ins:r.a.ins,dest:r.a.dest,clr:r.a.clr,duty:r.duty,vat:r.vc,del:r.a.del,oth:r.a.oth};
+ Object.keys(amt).forEach(function(k){var e=q('sh_'+k);if(e)e.textContent=r.total&&amt[k]?Math.round(amt[k]/r.total*1000)/10+'%':'-'});
+ var k='<div><b>'+m(r.unit)+'</b><span>Landed cost per unit</span></div><div><b>'+m(r.total)+'</b><span>Total landed cost</span></div><div><b>'+m(r.duty+r.vc)+'</b><span>Duty and taxes'+(S.rc&&r.vat?' (VAT reclaimed)':'')+'</span></div><div><b>+'+(r.goods?Math.round((r.total/r.goods-1)*1000)/10:0)+'%</b><span>Above the supplier price</span></div>';
+ last='Incoterm: '+S.ic+'\nSupplier price: '+m(r.goods)+'\nLanded cost per unit: '+m(r.unit)+'\nTotal landed cost: '+m(r.total)+'\n';
+ if(sp){var pr=sp-r.unit,mg=pr/sp*100;k+='<div class="'+(pr<0?'xbad':mg<20?'xwarn':'xgood')+'"><b>'+m(pr)+'</b><span>Profit per unit ('+Math.round(mg*10)/10+'% margin)</span></div>';last+='Selling price: '+m(sp)+'\nProfit per unit: '+m(pr)+' ('+Math.round(mg*10)/10+'% margin)\n';
+  if(pr<0)msgs.push(['xbad','You lose money on each unit at this selling price.'])}
  $('kpi').innerHTML=k;
- $('tb').innerHTML='<tr><th>Cost</th><th>Amount</th><th>Share</th></tr>'+rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+cu+fmt(x[1])+'</td><td>'+(r.total?Math.round(x[1]/r.total*1000)/10:0)+'%</td></tr>'}).join('')+'<tr class="tot"><td>Total</td><td>'+cu+fmt(r.total)+'</td><td>100%</td></tr>'}
-document.querySelectorAll('.t input,.t select').forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render)});
-$('cp').onclick=function(){var m=$('msg');function ok(){m.textContent='Copied.';m.className='ok'}
- function fb(){var a=document.createElement('textarea');a.value=last;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){m.textContent='Copy was blocked.';m.className='err'}a.remove()}
- try{navigator.clipboard.writeText(last).then(ok,fb)}catch(e){fb()}};
-render();
+ if(['CFR','CIF','CPT','CIP'].indexOf(S.ic)>=0)msgs.push(['xwarn','Your price already includes the main shipping. Arrival port charges are usually still yours and can be large, so ask your forwarder for them.']);
+ if(S.base==='fob'&&['CFR','CIF','CPT','CIP','DAP','DPU'].indexOf(S.ic)>=0)msgs.push(['xwarn','Your country charges duty on goods only, but this price includes shipping. If the invoice shows shipping separately, customs may take it off, so the real duty can be a little lower.']);
+ if(S.ic==='DDP')msgs.push(['xgood','With DDP the supplier pays duty and tax. Make sure the quote really says DDP to your address.']);
+ if(pays('duty')&&!num(S.v.duty))msgs.push(['xwarn','Import duty is 0%. Check the duty rate for your product’s HS code.']);
+ $('msgs').innerHTML=msgs.map(function(x){return '<li class="'+x[0]+'">'+x[1]+'</li>'}).join('');save()}
+root.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.k){S.v[t.dataset.k]=t.value;return results()}
+ if(['cu','uc','qy','sp'].indexOf(t.id)>=0){S[t.id]=t.value;if(t.id==='qy'||t.id==='uc'||t.id==='cu'){var c=root.querySelector('#tb tr:nth-last-child(2) small');if(c)c.textContent=S.qy+' units x '+m(num(S.uc))}return results()}});
+root.addEventListener('change',function(e){var t=e.target;if(t.id==='ic'){S.ic=t.value;draw()}else if(t.id==='base'){S.base=t.value;results()}else if(t.id==='rc'){S.rc=t.checked;results()}});
+$('cp').onclick=function(){var g=$('msg');function ok(){g.textContent='Copied.'}
+ function fb(){var a=document.createElement('textarea');a.value=last;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){g.textContent='Copy was blocked.'}a.remove()}
+ try{navigator.clipboard.writeText(last).then(ok,fb)}catch(x){fb()}};
+draw();
 })();
 </script>

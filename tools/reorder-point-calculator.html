@@ -1,107 +1,183 @@
 <!--CSS-->
-.t .field{width:100%;flex:none}
-.t label{display:block;margin:14px 0 6px;font-size:14px}.t label:first-child{margin-top:0}
-.g2,.g3{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.seg button{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:#0b5cff;border-color:#0b5cff;color:#fff}
-.seg button:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--code)}
-.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mute)}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-.tb th,.tb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-.tb th{font-size:12px;color:var(--mute);font-weight:600}
-.tb td:not(:first-child),.tb th:not(:first-child){text-align:right}
-.tb tr.tot td{font-weight:700;border-top:2px solid var(--line)}
-.wrapx{overflow-x:auto}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px;font-size:14px}
+/* Shared Toolzweb calculator look (same as the planner). Colours for light and dark mode. */
+.xw{--xin:#fffbe6;--xinl:#e3cf6e;--xhd:#07142e;--xbad:#f8d0d0;--xbadt:#8f1d1d;--xwarn:#ffe9b3;--xwarnt:#6b4a00;--xgood:#d3f0d6;--xgoodt:#1b5e20;--xblk:#eef3fc;--xacc:#0b5cff}
+@media(prefers-color-scheme:dark){.xw{--xin:#2b2a1c;--xinl:#6b6234;--xhd:#22325a;--xbad:#5a1f24;--xbadt:#ffd0d0;--xwarn:#4d3d12;--xwarnt:#ffe2a0;--xgood:#1c3f24;--xgoodt:#c4f2ca;--xblk:#1c2a48;--xacc:#5b9bff}}
+.xw p.xlead{margin:0 0 6px;color:var(--mute)}
+.xw h3{font-size:16px;margin:22px 0 8px}
+.xw h3:first-child{margin-top:0}
+.xw .xstep{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--xacc);color:#fff;font-size:13px;margin-right:8px}
+.xw .xseg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.xw .xseg button{font:600 13px 'Poppins',sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.xw .xseg button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.xw .xseg button[aria-pressed=true]{border-color:var(--xacc);box-shadow:0 0 0 1px var(--xacc) inset}
+.xw .xseg button:focus-visible,.xw .xbtn:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
+.xw .xsc{overflow-x:auto;margin:8px 0;border-radius:10px}
+.xw table.xt{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;min-width:100%}
+.xw .xt th{background:var(--xhd);color:#fff;font-weight:600;font-size:12px;padding:8px;text-align:center;white-space:normal;vertical-align:bottom;min-width:70px}
+.xw .xt th.xl,.xw .xt td.xl{text-align:left}
+.xw .xt th small{display:block;font-weight:400;opacity:.8}
+.xw .xt td{padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.xw .xt tr.xtot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;padding:8px 6px}
+.xw .xt .xgap{min-width:10px;width:10px;padding:0;border:0;background:transparent}
+.xw .xt input,.xw .xt select,.xw .xin{width:100%;min-width:64px;background:var(--xin);color:var(--ink);border:1px solid var(--xinl);border-radius:6px;padding:6px;font:13px Arial,sans-serif;text-align:center;box-sizing:border-box}
+.xw .xt input.xtxt{text-align:left;min-width:140px}
+.xw .xt input[type=checkbox]{width:18px;min-width:18px;height:18px}
+.xw .xin{width:auto;min-width:90px;text-align:left}
+.xw .xdel{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.xw .xdel:hover{color:#d93636}
+.xw .xbtn{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:8px;border:0;background:var(--xacc);color:#fff;cursor:pointer}
+.xw .xbtn.xgh{background:var(--xblk);color:var(--ink)}
+.xw .xrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.xw .xrow label{display:flex;gap:6px;align-items:center;font-size:14px}
+.xw .xkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.xw .xkpi div{border-radius:12px;padding:12px 14px;background:var(--xblk)}
+.xw .xkpi b{display:block;font-size:22px;line-height:1.2}
+.xw .xkpi span{font-size:12px;color:var(--mute)}
+.xw .xbad{background:var(--xbad)!important;color:var(--xbadt)!important;font-weight:700}
+.xw .xwarn{background:var(--xwarn)!important;color:var(--xwarnt)!important;font-weight:600}
+.xw .xgood{background:var(--xgood)!important;color:var(--xgoodt)!important;font-weight:600}
+.xw .xmsgs{list-style:none;padding:0;margin:10px 0}
+.xw .xmsgs li{padding:9px 12px;border-radius:10px;margin-bottom:6px;font-size:14px}
+.xw .xnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+.xw details.xterms{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.xw details.xterms summary{font-weight:600;cursor:pointer}
+.xw dl.xdl{margin:8px 0 0;font-size:14px}
+.xw dl.xdl dt{font-weight:600;margin-top:8px}
+.xw dl.xdl dd{margin:2px 0 0;color:var(--mute)}
+.xw .xcta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--xblk);border-radius:12px;padding:12px 16px;margin-top:14px}
+.xw .xcta a{font-weight:600}
+.xw .xmeth{display:none}.xw.m-quick .xq,.xw.m-service .xs{display:table-cell}
+.xw .xeoqc{display:none}.xw.eoq .xeoqc{display:table-cell}
+.xw .xsvc{display:none}.xw.m-service .xsvc{display:flex}
+.xw .xeoqs{display:none}.xw.eoq .xeoqs{display:flex}
 <!--MARKUP-->
-<section class="card t">
-  <div class="g2">
-    <div><label for="dd">Average daily demand (units per day)</label><input id="dd" class="field" type="number" step="any" min="0" inputmode="decimal" value="40"></div>
-    <div><label for="lt">Average lead time (days)</label><input id="lt" class="field" type="number" step="any" min="0" inputmode="decimal" value="14"></div>
+<section class="card xw m-quick" id="rp">
+  <p class="xlead">Work out <b>when to reorder</b> (the reorder point) and <b>how much extra stock to keep</b> (safety stock) for one product or many. Add one line per product.</p>
+
+  <h3><span class="xstep">1</span>How do you know your sales?</h3>
+  <div class="xseg" id="per" role="group" aria-label="Sales period">
+    <button type="button" data-v="day" aria-pressed="false">Sales per day</button>
+    <button type="button" data-v="month" aria-pressed="true">Sales per month</button>
   </div>
-  <label>Safety stock method</label>
-  <div class="seg" id="mt" role="group" aria-label="Method"></div>
-  <div id="mSimple" class="g2">
-    <div><label for="mxd">Highest daily demand</label><input id="mxd" class="field" type="number" step="any" min="0" inputmode="decimal" value="60"></div>
-    <div><label for="mxl">Longest lead time (days)</label><input id="mxl" class="field" type="number" step="any" min="0" inputmode="decimal" value="21"></div>
+
+  <h3><span class="xstep">2</span>Choose how to work out safety stock</h3>
+  <div class="xseg" id="meth" role="group" aria-label="Safety stock method">
+    <button type="button" data-v="quick" aria-pressed="true">Quick method<small>Uses your busiest sales and slowest delivery. Best if you have little data.</small></button>
+    <button type="button" data-v="service" aria-pressed="false">Service level method<small>You choose how sure you want to be of not running out, e.g. 95%.</small></button>
   </div>
-  <div id="mStat">
-    <div class="g3">
-      <div><label for="sl">Service level (%)</label><input id="sl" class="field" type="number" step="any" min="50" max="99.99" inputmode="decimal" value="95"></div>
-      <div><label for="sd">Std. deviation of daily demand</label><input id="sd" class="field" type="number" step="any" min="0" inputmode="decimal" value="12"></div>
-      <div><label for="sdl">Std. deviation of lead time (days)</label><input id="sdl" class="field" type="number" step="any" min="0" inputmode="decimal" value="3"></div>
-    </div>
+  <div class="xrow xsvc"><label>Service level <input class="xin" id="sl" type="number" step="any" min="50" max="99.9" value="95" style="width:90px"> %</label><span class="xnote" style="margin:0">95% means you expect to run out in about 1 order cycle out of 20.</span></div>
+
+  <h3><span class="xstep">3</span>Your products</h3>
+  <p class="xnote" style="margin:0 0 4px">Yellow boxes are for typing. Leave the busiest / slowest boxes empty if you don't know them.</p>
+  <div class="xsc"><table class="xt" id="tb"></table></div>
+  <div class="xrow">
+    <button type="button" class="xbtn" id="add">+ Add line</button>
+    <label><input type="checkbox" id="eoqon"> Also show the best order quantity (EOQ)</label>
   </div>
-  <h2 style="margin:24px 0 0;font-size:18px">Order quantity (EOQ), optional</h2>
-  <div class="g3">
-    <div><label for="od">Selling days per year</label><input id="od" class="field" type="number" step="any" min="1" inputmode="decimal" value="365"></div>
-    <div><label for="oc">Cost per order</label><input id="oc" class="field" type="number" step="any" min="0" inputmode="decimal" value="50"></div>
-    <div><label for="uc">Unit cost</label><input id="uc" class="field" type="number" step="any" min="0" inputmode="decimal" value="10"></div>
+  <div class="xrow xeoqs">
+    <label>Cost to place one order <input class="xin" id="oc" type="number" step="any" min="0" value="50" style="width:100px"></label>
+    <label>Holding cost per year <input class="xin" id="hp" type="number" step="any" min="0" value="20" style="width:80px"> % of unit cost</label>
   </div>
-  <label for="hp">Holding cost (% of unit cost per year)</label>
-  <input id="hp" class="field" type="number" step="any" min="0" inputmode="decimal" value="20">
-</section>
-<section class="card t">
-  <div class="kpi" id="kpi"></div>
-  <div class="wrapx"><table class="tb" id="tb"></table></div>
-  <p class="note" id="nt"></p>
+
+  <div class="xkpi" id="kpi"></div>
+  <p class="xnote">Your lines are saved in this browser only. Red = stock is at or below the reorder point, so order now.</p>
+
+  <details class="xterms"><summary>What do these words mean?</summary>
+    <dl class="xdl">
+      <dt>Reorder point</dt><dd>The stock level at which you place a new order, so new stock arrives before you run out.</dd>
+      <dt>Safety stock</dt><dd>Extra stock kept for busy days or late deliveries.</dd>
+      <dt>Lead time</dt><dd>Days from placing an order until the stock is ready to sell.</dd>
+      <dt>Busiest sales / slowest delivery</dt><dd>Your highest sales in a normal busy period and your longest delivery time. The quick method plans for both happening together (often called the max minus average method).</dd>
+      <dt>Service level</dt><dd>How often you want to have stock when you need it. 95% is a common choice. Higher means fewer stock-outs but more stock.</dd>
+      <dt>Ups and downs (standard deviation)</dt><dd>How much your sales or delivery times usually move away from the average. If your sales are steady, it is small. Spreadsheets work it out with =STDEV() on your sales history.</dd>
+      <dt>EOQ (economic order quantity)</dt><dd>The order size with the lowest total cost of placing orders and holding stock, if sales are steady.</dd>
+    </dl>
+  </details>
+
+  <div class="xcta"><span>Sell products in kits or bundles? Plan every part month by month.</span><a href="/planner">Try the free Kit &amp; Bundle Planner &rarr;</a></div>
 </section>
 <!--GUIDE-->
 <h2>How to calculate your reorder point</h2>
 <ol>
-  <li>Enter your average daily demand and your supplier lead time.</li>
-  <li>Choose a safety stock method. Simple uses your worst case. Statistical uses a service level.</li>
-  <li>Read the safety stock and the reorder point.</li>
-  <li>Add your order cost and unit cost to see the best order quantity.</li>
+  <li>Choose whether you know your sales per day or per month.</li>
+  <li>Pick a safety stock method: the quick method uses your busiest sales and slowest delivery, the service level method uses how much your sales and delivery times vary.</li>
+  <li>Add one line per product with its average sales and lead time. Add your stock on hand to see which products to order now.</li>
+  <li>Tick "best order quantity" to see the EOQ for each product.</li>
 </ol>
 <h2>The formulas</h2>
 <ul>
-  <li><b>Reorder point</b> = daily demand x lead time + safety stock</li>
-  <li><b>Simple safety stock</b> = highest daily demand x longest lead time - average daily demand x average lead time</li>
-  <li><b>Statistical safety stock</b> = Z x square root of (lead time x demand variance + demand squared x lead time variance)</li>
-  <li><b>EOQ</b> = square root of (2 x annual demand x order cost / holding cost per unit)</li>
+  <li><b>Reorder point</b> = average daily sales x lead time + safety stock</li>
+  <li><b>Quick method safety stock</b> = busiest daily sales x slowest lead time - average daily sales x average lead time</li>
+  <li><b>Service level safety stock</b> = Z x square root of (lead time x daily sales variance + daily sales squared x lead time variance)</li>
+  <li><b>EOQ</b> = square root of (2 x yearly sales x cost per order / holding cost per unit per year)</li>
 </ul>
+<p>Monthly figures are turned into daily ones by dividing by 30. Monthly ups and downs are divided by the square root of 30.</p>
 <h2>When to use which method</h2>
-<p>Use the simple method if you have little data. Use the statistical method when you know how much your demand and lead time vary, and you want to choose a service level such as 95%.</p>
+<p>Use the quick method if you have little sales history. Use the service level method when you know how much your sales and delivery times vary, and you want to choose a service level such as 95%.</p>
 <!--FAQ-->
 <details><summary>Is the reorder point calculator free?</summary><p>Yes. Use it as often as you like, with no sign-up.</p></details>
 <details><summary>What is a reorder point?</summary><p>It is the stock level at which you should place a new order, so that new stock arrives before you run out.</p></details>
-<details><summary>What is safety stock?</summary><p>Extra stock you keep to cover higher demand or late deliveries.</p></details>
-<details><summary>What service level should I choose?</summary><p>95% is a common starting point. A higher level means fewer stockouts but more stock to hold.</p></details>
-<details><summary>What is EOQ?</summary><p>Economic order quantity is the order size that gives the lowest total of ordering and holding costs. It assumes steady demand.</p></details>
+<details><summary>What is safety stock?</summary><p>Extra stock you keep to cover higher sales or late deliveries.</p></details>
+<details><summary>Can I calculate several products at once?</summary><p>Yes. Add one line per product. Your lines are saved in your browser so they are still there next time.</p></details>
+<details><summary>Which method should I choose?</summary><p>The quick method is easiest and only needs your busiest sales and slowest delivery. The service level method is more precise when you know how much your sales and lead times vary.</p></details>
+<details><summary>What service level should I choose?</summary><p>95% is a common starting point. A higher level means fewer stock-outs but more stock to hold.</p></details>
+<details><summary>What is EOQ?</summary><p>Economic order quantity is the order size that gives the lowest total of ordering and holding costs. It assumes steady sales.</p></details>
 <!--TAIL-->
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var method='stat';
-function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+var $=function(i){return document.getElementById(i)},root=$('rp'),KEY='tw_rop_v2',DAYS=30;
+var S={per:'month',meth:'quick',sl:95,eoq:false,oc:50,hp:20,rows:[{name:'Product A',avg:900,lt:14,max:1400,maxlt:21,sd:150,sdl:3,stock:500,uc:10},{name:'',avg:'',lt:'',max:'',maxlt:'',sd:'',sdl:'',stock:'',uc:''}]};
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.rows)S=sv}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function num(v){var x=parseFloat(v);return isFinite(x)&&x>0?x:0}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function zinv(p){var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00],pl=0.02425,q,r;
  if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
  q=p-.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
-function calc(o){var ss,z=null;
- if(o.method==='simple')ss=Math.max(0,o.mxd*o.mxl-o.dd*o.lt);
- else{z=zinv(Math.min(.9999,Math.max(.5,o.sl/100)));ss=Math.max(0,z*Math.sqrt(o.lt*o.sd*o.sd+o.dd*o.dd*o.sdl*o.sdl))}
- var rop=o.dd*o.lt+ss,D=o.dd*o.od,H=o.uc*o.hp/100,eoq=(H>0&&o.oc>0&&D>0)?Math.sqrt(2*D*o.oc/H):0;
- return {ss:ss,z:z,rop:rop,D:D,H:H,eoq:eoq,orders:eoq?D/eoq:0,cycle:o.dd&&eoq?eoq/o.dd:0,cost:eoq?(D/eoq)*o.oc+(eoq/2)*H:0}}
-function f0(x){return Math.ceil(x-1e-9).toLocaleString()}
-function f2(x){return x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
-function render(){var o={method:method,dd:n('dd'),lt:n('lt'),mxd:n('mxd'),mxl:n('mxl'),sl:n('sl')||95,sd:n('sd'),sdl:n('sdl'),od:n('od')||365,oc:n('oc'),uc:n('uc'),hp:n('hp')},r=calc(o);
- $('mSimple').style.display=method==='simple'?'':'none';$('mStat').style.display=method==='stat'?'':'none';
- $('kpi').innerHTML='<div><b>'+f0(r.rop)+'</b><span>Reorder point (units)</span></div><div><b>'+f0(r.ss)+'</b><span>Safety stock (units)</span></div>'+(r.eoq?'<div><b>'+f0(r.eoq)+'</b><span>Best order quantity (EOQ)</span></div>':'');
- var rows=[['Demand during lead time',f0(o.dd*o.lt)+' units'],['Safety stock',f0(r.ss)+' units'],['Reorder point',f0(r.rop)+' units']];
- if(r.z!==null)rows.splice(1,0,['Z value for '+o.sl+'% service',f2(r.z)]);
- if(r.eoq)rows.push(['Annual demand',f0(r.D)+' units'],['Holding cost per unit per year',f2(r.H)],['Orders per year',f2(r.orders)],['Days between orders',f2(r.cycle)],['Yearly ordering + holding cost',f2(r.cost)]);
- $('tb').innerHTML=rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('');
- $('nt').textContent='When your stock falls to '+f0(r.rop)+' units, place a new order.'}
-var mt=$('mt');[['stat','Statistical (service level)'],['simple','Simple (worst case)']].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[1];b.setAttribute('aria-pressed',o[0]===method);
- b.onclick=function(){method=o[0];[].forEach.call(mt.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};mt.appendChild(b)});
-document.querySelectorAll('.t input').forEach(function(e){e.addEventListener('input',render)});
-render();
+function calc(r){var k=S.per==='month'?DAYS:1,d=num(r.avg)/k,lt=num(r.lt);if(!d||!lt)return null;
+ var ss;
+ if(S.meth==='quick'){var dm=Math.max(d,num(r.max)/k||d),lm=Math.max(lt,num(r.maxlt)||lt);ss=Math.max(0,dm*lm-d*lt)}
+ else{var z=zinv(Math.min(.999,Math.max(.5,num(S.sl)/100||.95))),sd=num(r.sd)/(S.per==='month'?Math.sqrt(DAYS):1);ss=Math.max(0,z*Math.sqrt(lt*sd*sd+d*d*num(r.sdl)*num(r.sdl)))}
+ var rop=Math.ceil(d*lt+ss-1e-9),st=r.stock===''||r.stock==null?null:parseFloat(r.stock),eoq=0;
+ if(S.eoq){var H=num(r.uc)*num(S.hp)/100;if(H&&num(S.oc))eoq=Math.ceil(Math.sqrt(2*d*365*num(S.oc)/H))}
+ return {ss:Math.max(0,Math.ceil(ss-1e-9)),rop:rop,cover:st!=null&&isFinite(st)?st/d:null,st:st,eoq:eoq,status:st==null||!isFinite(st)?'':st<=rop?'Order now':'OK'}}
+function fmt(x){return x==null?'-':Math.round(x).toLocaleString()}
+var PER=function(){return S.per==='month'?'per month':'per day'};
+function draw(){
+ root.classList.toggle('m-quick',S.meth==='quick');root.classList.toggle('m-service',S.meth==='service');root.classList.toggle('eoq',!!S.eoq);
+ [].forEach.call($('per').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===S.per)});
+ [].forEach.call($('meth').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===S.meth)});
+ $('sl').value=S.sl;$('eoqon').checked=!!S.eoq;$('oc').value=S.oc;$('hp').value=S.hp;
+ var h='<tr><th class="xl">Product</th><th>Average sales<small>'+PER()+'</small></th><th>Lead time<small>days</small></th>'+
+  '<th class="xmeth xq">Busiest sales<small>'+PER()+'</small></th><th class="xmeth xq">Slowest delivery<small>days</small></th>'+
+  '<th class="xmeth xs">Sales ups &amp; downs<small>std. dev. '+PER()+'</small></th><th class="xmeth xs">Delivery ups &amp; downs<small>std. dev. days</small></th>'+
+  '<th>Stock on hand<small>optional</small></th><th class="xeoqc">Unit cost</th><td class="xgap"></td>'+
+  '<th>Safety stock</th><th>Reorder point</th><th>Days of stock</th><th class="xeoqc">Best order qty (EOQ)</th><th>Status</th><th></th></tr>';
+ var inp=function(i,k,t){return '<td'+(t?' class="'+t+'"':'')+'><input data-i="'+i+'" data-k="'+k+'" '+(k==='name'?'class="xtxt" type="text"':'type="number" step="any" min="0" inputmode="decimal"')+' value="'+esc(S.rows[i][k])+'"></td>'};
+ $('tb').innerHTML=h+S.rows.map(function(r,i){return '<tr>'+inp(i,'name')+inp(i,'avg')+inp(i,'lt')+inp(i,'max','xmeth xq')+inp(i,'maxlt','xmeth xq')+inp(i,'sd','xmeth xs')+inp(i,'sdl','xmeth xs')+inp(i,'stock')+inp(i,'uc','xeoqc')+
+  '<td class="xgap"></td><td data-o="ss'+i+'"></td><td data-o="rop'+i+'"></td><td data-o="cov'+i+'"></td><td class="xeoqc" data-o="eoq'+i+'"></td><td data-o="st'+i+'"></td><td><button type="button" class="xdel" data-del="'+i+'" title="Remove line">&times;</button></td></tr>'}).join('');
+ results()}
+function results(){var n=0,ord=0;
+ S.rows.forEach(function(r,i){var o=calc(r),q=function(k){return root.querySelector('[data-o="'+k+i+'"]')};
+  if(!o){['ss','rop','cov','eoq','st'].forEach(function(k){var e=q(k);e.textContent='';e.className=k==='eoq'?'xeoqc':''});return}
+  n++;q('ss').textContent=fmt(o.ss);q('rop').textContent=fmt(o.rop);q('rop').style.fontWeight='700';
+  q('cov').textContent=o.cover==null?'-':Math.floor(o.cover)+' days';q('eoq').textContent=o.eoq?fmt(o.eoq):'-';
+  var st=q('st');st.textContent=o.status||'-';st.className=o.status==='Order now'?'xbad':o.status==='OK'?'xgood':'';
+  q('cov').className=o.cover==null?'':o.cover<=num(r.lt)?'xbad':o.cover<=num(r.lt)*1.5?'xwarn':'';
+  if(o.status==='Order now')ord++});
+ $('kpi').innerHTML='<div><b>'+n+'</b><span>Products calculated</span></div><div class="'+(ord?'xbad':'')+'"><b>'+ord+'</b><span>Order now</span></div>'+(S.meth==='service'?'<div><b>'+zinv(Math.min(.999,Math.max(.5,num(S.sl)/100||.95))).toFixed(2)+'</b><span>Z value for '+esc(S.sl)+'% service level</span></div>':'');
+ save()}
+root.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.k!=null){S.rows[+t.dataset.i][t.dataset.k]=t.value;return results()}
+ if(t.id==='sl'){S.sl=t.value;return results()}if(t.id==='oc'){S.oc=t.value;return results()}if(t.id==='hp'){S.hp=t.value;return results()}});
+root.addEventListener('change',function(e){if(e.target.id==='eoqon'){S.eoq=e.target.checked;draw()}});
+root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!=null){S.rows.splice(+b.dataset.del,1);if(!S.rows.length)S.rows.push({name:''});return draw()}
+ if(b.id==='add'){S.rows.push({name:''});draw();var a=root.querySelectorAll('input[data-k="name"]');a[a.length-1].focus();return}
+ if(b.parentNode.id==='per'){if(b.dataset.v!==S.per){var f=b.dataset.v==='day'?1/DAYS:DAYS,g=b.dataset.v==='day'?1/Math.sqrt(DAYS):Math.sqrt(DAYS),cv=function(v,m){var x=parseFloat(v);return isFinite(x)?Math.round(x*m*100)/100:v};
+  S.rows.forEach(function(r){r.avg=cv(r.avg,f);r.max=cv(r.max,f);r.sd=cv(r.sd,g)});S.per=b.dataset.v}return draw()}
+ if(b.parentNode.id==='meth'||b.parentNode.parentNode.id==='meth'){S.meth=(b.dataset.v||b.parentNode.dataset.v);return draw()}});
+draw();
 })();
 </script>

@@ -1,84 +1,180 @@
 <!--CSS-->
-.t .field{width:100%;flex:none}
-.t label{display:block;margin:14px 0 6px;font-size:14px}.t label:first-child{margin-top:0}
-.g2,.g3{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.seg button{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:#0b5cff;border-color:#0b5cff;color:#fff}
-.seg button:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--code)}
-.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mute)}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-.tb th,.tb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-.tb th{font-size:12px;color:var(--mute);font-weight:600}
-.tb td:not(:first-child),.tb th:not(:first-child){text-align:right}
-.tb tr.tot td{font-weight:700;border-top:2px solid var(--line)}
-.wrapx{overflow-x:auto}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px;font-size:14px}
+/* Shared Toolzweb calculator look (same as the planner). Colours for light and dark mode. */
+.xw{--xin:#fffbe6;--xinl:#e3cf6e;--xhd:#07142e;--xbad:#f8d0d0;--xbadt:#8f1d1d;--xwarn:#ffe9b3;--xwarnt:#6b4a00;--xgood:#d3f0d6;--xgoodt:#1b5e20;--xblk:#eef3fc;--xacc:#0b5cff}
+@media(prefers-color-scheme:dark){.xw{--xin:#2b2a1c;--xinl:#6b6234;--xhd:#22325a;--xbad:#5a1f24;--xbadt:#ffd0d0;--xwarn:#4d3d12;--xwarnt:#ffe2a0;--xgood:#1c3f24;--xgoodt:#c4f2ca;--xblk:#1c2a48;--xacc:#5b9bff}}
+.xw p.xlead{margin:0 0 6px;color:var(--mute)}
+.xw h3{font-size:16px;margin:22px 0 8px}
+.xw h3:first-child{margin-top:0}
+.xw .xstep{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--xacc);color:#fff;font-size:13px;margin-right:8px}
+.xw .xseg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.xw .xseg button{font:600 13px 'Poppins',sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.xw .xseg button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.xw .xseg button[aria-pressed=true]{border-color:var(--xacc);box-shadow:0 0 0 1px var(--xacc) inset}
+.xw .xseg button:focus-visible,.xw .xbtn:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
+.xw .xsc{overflow-x:auto;margin:8px 0;border-radius:10px}
+.xw table.xt{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;min-width:100%}
+.xw .xt th{background:var(--xhd);color:#fff;font-weight:600;font-size:12px;padding:8px;text-align:center;white-space:normal;vertical-align:bottom;min-width:70px}
+.xw .xt th.xl,.xw .xt td.xl{text-align:left}
+.xw .xt th small{display:block;font-weight:400;opacity:.8}
+.xw .xt td{padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.xw .xt tr.xtot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;padding:8px 6px}
+.xw .xt .xgap{min-width:10px;width:10px;padding:0;border:0;background:transparent}
+.xw .xt input,.xw .xt select,.xw .xin{width:100%;min-width:64px;background:var(--xin);color:var(--ink);border:1px solid var(--xinl);border-radius:6px;padding:6px;font:13px Arial,sans-serif;text-align:center;box-sizing:border-box}
+.xw .xt input.xtxt{text-align:left;min-width:140px}
+.xw .xt input[type=checkbox]{width:18px;min-width:18px;height:18px}
+.xw .xin{width:auto;min-width:90px;text-align:left}
+.xw .xdel{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.xw .xdel:hover{color:#d93636}
+.xw .xbtn{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:8px;border:0;background:var(--xacc);color:#fff;cursor:pointer}
+.xw .xbtn.xgh{background:var(--xblk);color:var(--ink)}
+.xw .xrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.xw .xrow label{display:flex;gap:6px;align-items:center;font-size:14px}
+.xw .xkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.xw .xkpi div{border-radius:12px;padding:12px 14px;background:var(--xblk)}
+.xw .xkpi b{display:block;font-size:22px;line-height:1.2}
+.xw .xkpi span{font-size:12px;color:var(--mute)}
+.xw .xbad{background:var(--xbad)!important;color:var(--xbadt)!important;font-weight:700}
+.xw .xwarn{background:var(--xwarn)!important;color:var(--xwarnt)!important;font-weight:600}
+.xw .xgood{background:var(--xgood)!important;color:var(--xgoodt)!important;font-weight:600}
+.xw .xmsgs{list-style:none;padding:0;margin:10px 0}
+.xw .xmsgs li{padding:9px 12px;border-radius:10px;margin-bottom:6px;font-size:14px}
+.xw .xnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+.xw details.xterms{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.xw details.xterms summary{font-weight:600;cursor:pointer}
+.xw dl.xdl{margin:8px 0 0;font-size:14px}
+.xw dl.xdl dt{font-weight:600;margin-top:8px}
+.xw dl.xdl dd{margin:2px 0 0;color:var(--mute)}
+.xw .xcta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--xblk);border-radius:12px;padding:12px 16px;margin-top:14px}
+.xw .xcta a{font-weight:600}
+.xw .xdiv{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 <!--MARKUP-->
-<section class="card t">
-  <label>Units</label>
-  <div class="seg" id="un" role="group" aria-label="Units"></div>
-  <div class="g3">
-    <div><label for="l">Length (<span class="du">cm</span>)</label><input id="l" class="field" type="number" step="any" min="0" inputmode="decimal" value="50"></div>
-    <div><label for="w">Width (<span class="du">cm</span>)</label><input id="w" class="field" type="number" step="any" min="0" inputmode="decimal" value="40"></div>
-    <div><label for="h">Height (<span class="du">cm</span>)</label><input id="h" class="field" type="number" step="any" min="0" inputmode="decimal" value="30"></div>
+<section class="card xw" id="vw">
+  <p class="xlead">Work out the <b>chargeable weight</b> of a shipment with boxes or pallets of <b>different sizes and weights</b>. Add one line for each size.</p>
+
+  <h3><span class="xstep">1</span>Units</h3>
+  <div class="xseg" id="un" role="group" aria-label="Units">
+    <button type="button" data-v="metric" aria-pressed="true">cm and kg</button>
+    <button type="button" data-v="imperial" aria-pressed="false">inches and lb</button>
   </div>
-  <div class="g3">
-    <div><label for="aw">Actual weight (<span class="wu">kg</span>)</label><input id="aw" class="field" type="number" step="any" min="0" inputmode="decimal" value="8"></div>
-    <div><label for="qt">Number of boxes</label><input id="qt" class="field" type="number" step="1" min="1" inputmode="numeric" value="1"></div>
-    <div><label for="cd">Your own divisor (cm&sup3; per kg)</label><input id="cd" class="field" type="number" step="any" min="1" inputmode="decimal" placeholder="Optional, e.g. 5000"></div>
+
+  <h3><span class="xstep">2</span>Your carrier's divisor</h3>
+  <div class="xseg" id="dv" role="group" aria-label="Divisor">
+    <button type="button" data-v="5000" aria-pressed="true">5000<small>Express and courier (about 139 in&sup3;/lb)</small></button>
+    <button type="button" data-v="6000" aria-pressed="false">6000<small>Air freight (about 166 in&sup3;/lb)</small></button>
+    <button type="button" data-v="4000" aria-pressed="false">4000<small>Some couriers and road freight</small></button>
+    <button type="button" data-v="custom" aria-pressed="false">Other<small>Type your carrier's number</small></button>
   </div>
-</section>
-<section class="card t">
-  <div class="kpi" id="kpi"></div>
-  <div class="wrapx"><table class="tb" id="tb"></table></div>
-  <p class="note">Carriers choose their own divisor and rounding rules. Check your carrier's current terms. A divisor of 5000 cm&sup3; per kg is about 139 in&sup3; per lb, and 6000 is about 166.</p>
+  <div class="xrow" id="cdr" style="display:none"><label>Divisor <input class="xin" id="cd" type="number" step="any" min="1" placeholder="e.g. 5000"> cm&sup3; per kg</label></div>
+
+  <h3><span class="xstep">3</span>Your boxes or pallets</h3>
+  <p class="xnote" style="margin:0 0 4px">Fill in the weights you know. Gross weight is the full weight with packaging. If you only know the goods (net) weight and the packaging or pallet weight, fill those in and the gross is added up for you.</p>
+  <div class="xsc"><table class="xt" id="tb"></table></div>
+  <div class="xrow"><button type="button" class="xbtn" id="add">+ Add line</button></div>
+
+  <div class="xkpi" id="kpi"></div>
+  <ul class="xmsgs" id="msgs"></ul>
+  <div class="xsc"><table class="xt" id="cmp"></table></div>
+  <p class="xnote">Carriers use their own divisor and rounding (many round up to the next 0.5 kg). Air freight usually compares weights for the whole shipment; some couriers check each piece. Always confirm with your carrier. Your lines are saved in this browser only.</p>
+
+  <details class="xterms"><summary>What do these words mean?</summary>
+    <dl class="xdl">
+      <dt>Gross weight</dt><dd>The full weight of the box or pallet: goods plus packaging, pallet and wrapping. Carriers charge on this.</dd>
+      <dt>Net weight</dt><dd>The weight of the goods only, without any packaging.</dd>
+      <dt>Volumetric weight</dt><dd>A weight worked out from size: length x width x height / divisor. It makes big, light parcels pay for the space they take.</dd>
+      <dt>Divisor</dt><dd>The number your carrier divides the volume by. A smaller divisor gives a higher volumetric weight.</dd>
+      <dt>Chargeable weight</dt><dd>The higher of the gross weight and the volumetric weight. Your freight price is based on it.</dd>
+      <dt>CBM</dt><dd>Cubic metres: length x width x height in metres. Used for sea freight and container loads.</dd>
+      <dt>W/M (weight or measure)</dt><dd>Sea freight is often charged on 1 CBM or 1 tonne (1000 kg), whichever is greater.</dd>
+    </dl>
+  </details>
+  <div class="xcta"><span>Shipping by container? Check how much fits.</span><a href="/container-load-calculator">Container Load Calculator &rarr;</a></div>
 </section>
 <!--GUIDE-->
-<h2>How to calculate volumetric weight</h2>
+<h2>How to calculate volumetric and chargeable weight</h2>
 <ol>
-  <li>Enter the box length, width and height.</li>
-  <li>Enter the actual weight and the number of boxes.</li>
-  <li>See the volumetric weight for the common divisors 4000, 5000 and 6000.</li>
-  <li>The chargeable weight is the higher of the actual weight and the volumetric weight.</li>
+  <li>Choose cm and kg, or inches and pounds, and your carrier's divisor.</li>
+  <li>Add one line for each box or pallet size: length, width, height and how many.</li>
+  <li>Enter the gross weight per piece, or the net weight plus the packaging weight.</li>
+  <li>Read the total gross, volumetric and chargeable weight for the whole shipment.</li>
 </ol>
 <h2>The formula</h2>
-<p><b>Volumetric weight (kg)</b> = length x width x height (cm) / divisor. Air and express carriers charge for whichever is greater: the real weight or the volumetric weight.</p>
+<p><b>Volumetric weight (kg)</b> = length x width x height (cm) / divisor. <b>Chargeable weight</b> is the higher of the gross weight and the volumetric weight.</p>
+<h2>Net, gross and packaging weight</h2>
+<p><b>Gross weight</b> = net weight (goods) + packaging, pallet and wrapping. Carriers charge on gross weight, so always include the packaging.</p>
 <h2>How to lower shipping cost</h2>
 <ul>
   <li>Use the smallest box that protects the product</li>
   <li>Remove empty space and extra packaging</li>
-  <li>Ship light but bulky items by the cheapest service for volume</li>
+  <li>Ship light but bulky goods by the service that is cheapest for volume</li>
 </ul>
 <!--FAQ-->
 <details><summary>Is the volumetric weight calculator free?</summary><p>Yes. Use it as often as you like, with no sign-up.</p></details>
 <details><summary>What is volumetric weight?</summary><p>It is a weight worked out from the size of a package. Carriers use it so that large, light parcels are charged fairly for the space they take.</p></details>
+<details><summary>Can I add boxes or pallets of different sizes?</summary><p>Yes. Add one line for each size, with its own weight and quantity. The totals cover the whole shipment.</p></details>
+<details><summary>What if I only know the total pallet weight?</summary><p>Type it in the gross weight box. You don't need the net or packaging weight.</p></details>
 <details><summary>Which divisor should I use?</summary><p>Use the one your carrier states. Common values are 5000 for many express services and 6000 for air freight. Check the current terms.</p></details>
-<details><summary>What is chargeable weight?</summary><p>It is the higher of the actual weight and the volumetric weight. It is the weight your freight price is based on.</p></details>
-<details><summary>How does this relate to sea freight?</summary><p>Sea freight often uses a rule of 1 CBM per 1000 kg. Whichever is greater is charged. The table shows the CBM of your boxes.</p></details>
+<details><summary>What is chargeable weight?</summary><p>It is the higher of the gross weight and the volumetric weight. It is the weight your freight price is based on.</p></details>
+<details><summary>How does this relate to sea freight?</summary><p>Sea freight often uses 1 CBM per 1000 kg, whichever is greater (W/M). The results show the total CBM and the W/M figure.</p></details>
 <!--TAIL-->
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var unit='metric';
-function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
-function calc(L,W,H,kg,qty,div){var cm3=L*W*H,vol=cm3/div;return {vol:vol,ch:Math.max(vol,kg),bill:vol>kg?'Volumetric':'Actual',tv:vol*qty,tch:Math.max(vol,kg)*qty}}
-function render(){var im=unit==='imperial',k=im?2.54:1,L=n('l')*k,W=n('w')*k,H=n('h')*k,kg=im?n('aw')/2.20462:n('aw'),qty=Math.max(1,Math.floor(n('qt'))||1);
- [].forEach.call(document.querySelectorAll('.du'),function(e){e.textContent=im?'in':'cm'});[].forEach.call(document.querySelectorAll('.wu'),function(e){e.textContent=im?'lb':'kg'});
- var show=function(x){return im?(x*2.20462).toFixed(2)+' lb':x.toFixed(2)+' kg'};
- if(!L||!W||!H){$('kpi').innerHTML='';$('tb').innerHTML='<tr><td>Enter the length, width and height.</td></tr>';return}
- var cbm=L*W*H/1e6*qty,divs=[4000,5000,6000],cd=n('cd');if(cd)divs.push(cd);
- var rows=divs.map(function(d){var r=calc(L,W,H,kg,qty,d);return '<tr><td>'+d+(d===cd&&[4000,5000,6000].indexOf(d)<0?' (yours)':'')+'</td><td>'+show(r.vol)+'</td><td>'+show(r.ch)+'</td><td>'+r.bill+'</td></tr>'});
- var r5=calc(L,W,H,kg,qty,cd||5000);
- $('kpi').innerHTML='<div><b>'+show(r5.vol*qty)+'</b><span>Volumetric weight (divisor '+(cd||5000)+', all boxes)</span></div><div><b>'+show(r5.tch)+'</b><span>Chargeable weight (all boxes)</span></div><div><b>'+cbm.toFixed(3)+'</b><span>Total CBM</span></div><div><b>'+Math.round(Math.max(cbm,kg*qty/1000)*1000)/1000+'</b><span>Sea freight W/M (CBM or tonnes)</span></div>';
- $('tb').innerHTML='<tr><th>Divisor (cm&sup3;/kg)</th><th>Volumetric weight per box</th><th>Chargeable per box</th><th>Based on</th></tr>'+rows.join('')}
-var un=$('un');[['metric','cm and kg'],['imperial','inches and lb']].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[1];b.setAttribute('aria-pressed',o[0]===unit);
- b.onclick=function(){if(o[0]===unit)return;var f=o[0]==='imperial'?1/2.54:2.54,wf=o[0]==='imperial'?2.20462:1/2.20462;['l','w','h'].forEach(function(i){var v=n(i);if(v)$(i).value=Math.round(v*f*100)/100});var a=n('aw');if(a)$('aw').value=Math.round(a*wf*100)/100;unit=o[0];[].forEach.call(un.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};un.appendChild(b)});
-document.querySelectorAll('.t input').forEach(function(e){e.addEventListener('input',render)});
-render();
+var $=function(i){return document.getElementById(i)},root=$('vw'),KEY='tw_vw_v2',IN=2.54,LB=2.20462;
+var S={unit:'metric',div:'5000',cd:'',rows:[{name:'Carton',l:60,w:40,h:40,q:10,g:18,n:'',p:''},{name:'Pallet',l:120,w:80,h:150,q:2,g:'',n:380,p:25}]};
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.rows)S=sv}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function num(v){var x=parseFloat(v);return isFinite(x)&&x>0?x:0}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function im(){return S.unit==='imperial'}
+function DU(){return im()?'in':'cm'}function WU(){return im()?'lb':'kg'}
+function divisor(){return S.div==='custom'?num(S.cd)||5000:+S.div}
+function wout(kg){var x=im()?kg*LB:kg;return x.toLocaleString(undefined,{maximumFractionDigits:1,minimumFractionDigits:1})+' '+WU()}
+// one line -> metric numbers
+function line(r,d){var k=im()?IN:1,wk=im()?1/LB:1,L=num(r.l)*k,W=num(r.w)*k,H=num(r.h)*k,q=Math.floor(num(r.q))||0;
+ if(!L||!W||!H||!q)return null;
+ var g=num(r.g)*wk,n=num(r.n)*wk,p=num(r.p)*wk,gross=g||(n||p?n+p:0),src=g?'gross':(n||p?'sum':'none');
+ var vol=L*W*H/d;
+ return {q:q,cbm:L*W*H/1e6*q,gross:gross*q,net:n*q,hasNet:!!n,src:src,vol:vol*q,ch:Math.max(vol,gross)*q,by:vol>gross?'Volume':'Weight',warnNet:g&&n&&n>g,warnSum:g&&(n||p)&&Math.abs(g-(n+p))>0.01*g}}
+function draw(){
+ [].forEach.call($('un').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===S.unit)});
+ [].forEach.call($('dv').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===S.div)});
+ $('cdr').style.display=S.div==='custom'?'':'none';$('cd').value=S.cd;
+ var inp=function(i,k){return '<td><input data-i="'+i+'" data-k="'+k+'" '+(k==='name'?'class="xtxt" type="text" placeholder="e.g. Pallet"':'type="number" step="any" min="0" inputmode="decimal"')+' value="'+esc(S.rows[i][k])+'"></td>'};
+ $('tb').innerHTML='<tr><th class="xl">Description</th><th>Length<small>'+DU()+'</small></th><th>Width<small>'+DU()+'</small></th><th>Height<small>'+DU()+'</small></th><th>How many</th>'+
+  '<td class="xgap"></td><th>Gross weight<small>'+WU()+' per piece</small></th><th>or: Net weight<small>'+WU()+' per piece</small></th><th>+ Packaging / pallet<small>'+WU()+' per piece</small></th>'+
+  '<td class="xgap"></td><th>CBM<small>total</small></th><th>Gross<small>total</small></th><th>Volumetric<small>total</small></th><th>Chargeable<small>total</small></th><th>Charged by</th><th></th></tr>'+
+  S.rows.map(function(r,i){return '<tr>'+inp(i,'name')+inp(i,'l')+inp(i,'w')+inp(i,'h')+inp(i,'q')+'<td class="xgap"></td>'+inp(i,'g')+inp(i,'n')+inp(i,'p')+'<td class="xgap"></td>'+
+   '<td data-o="cbm'+i+'"></td><td data-o="gr'+i+'"></td><td data-o="vo'+i+'"></td><td data-o="ch'+i+'"></td><td data-o="by'+i+'"></td><td><button type="button" class="xdel" data-del="'+i+'" title="Remove line">&times;</button></td></tr>'}).join('')+
+  '<tr class="xtot"><td class="xl">Total</td><td></td><td></td><td></td><td id="tq"></td><td class="xgap"></td><td></td><td></td><td></td><td class="xgap"></td><td id="tcbm"></td><td id="tgr"></td><td id="tvo"></td><td id="tch"></td><td id="tby"></td><td></td></tr>';
+ results()}
+function results(){var d=divisor(),T={q:0,cbm:0,gross:0,net:0,hasNet:false,allNet:true,vol:0},msgs=[];
+ S.rows.forEach(function(r,i){var o=line(r,d),q=function(k){return root.querySelector('[data-o="'+k+i+'"]')},nm=r.name?'"'+esc(r.name)+'"':'line '+(i+1);
+  ['cbm','gr','vo','ch','by'].forEach(function(k){q(k).textContent='';q(k).className=''});
+  if(!o){if(r.l||r.w||r.h||r.g||r.n)msgs.push(['xwarn','Fill in the size and how many for '+nm+'. It is not counted yet.']);return}
+  T.q+=o.q;T.cbm+=o.cbm;T.gross+=o.gross;T.net+=o.net;T.hasNet=T.hasNet||o.hasNet;T.allNet=T.allNet&&o.hasNet;T.vol+=o.vol;
+  q('cbm').textContent=o.cbm.toFixed(3);q('gr').textContent=o.gross?wout(o.gross):'-';q('vo').textContent=wout(o.vol);q('ch').textContent=wout(o.ch);q('ch').style.fontWeight='700';
+  q('by').textContent=o.by;q('by').className=o.by==='Volume'?'xwarn':'xgood';
+  if(o.src==='none')msgs.push(['xwarn','No weight for '+nm+'. Only its size is counted.']);
+  if(o.warnNet)msgs.push(['xbad','Net weight is higher than gross weight for '+nm+'. Please check: gross includes the packaging.']);
+  else if(o.warnSum)msgs.push(['xwarn','For '+nm+', the gross weight you typed is used. It differs from net + packaging.'])});
+ var ch=Math.max(T.gross,T.vol),wm=Math.max(T.cbm,T.gross/1000);
+ $('tq').textContent=T.q||'';$('tcbm').textContent=T.cbm?T.cbm.toFixed(3):'';$('tgr').textContent=T.gross?wout(T.gross):'';$('tvo').textContent=T.vol?wout(T.vol):'';$('tch').textContent=ch?wout(ch):'';
+ $('tby').textContent=ch?(T.vol>T.gross?'Volume':'Weight'):'';$('tby').className=ch?(T.vol>T.gross?'xwarn':'xgood'):'';
+ $('kpi').innerHTML=!T.q?'':'<div><b>'+wout(ch)+'</b><span>Chargeable weight (whole shipment, divisor '+d+')</span></div><div><b>'+wout(T.gross)+'</b><span>Total gross weight</span></div>'+(T.hasNet?'<div><b>'+wout(T.net)+'</b><span>'+(T.allNet?'Total net weight (goods only)':'Net weight, only lines where you entered it')+'</span></div>':'')+
+  '<div><b>'+wout(T.vol)+'</b><span>Total volumetric weight</span></div><div><b>'+T.cbm.toFixed(3)+'</b><span>Total CBM'+(im()?' ('+(T.cbm*35.3147).toFixed(1)+' cu ft)':'')+'</span></div><div><b>'+wm.toFixed(3)+'</b><span>Sea freight W/M (CBM or tonnes)</span></div>';
+ if(T.q&&T.vol>T.gross)msgs.push(['xwarn','You are charged for volume, not weight. Smaller boxes or less empty space would lower the cost.']);
+ $('msgs').innerHTML=msgs.map(function(m){return '<li class="'+m[0]+'">'+m[1]+'</li>'}).join('');
+ var ds=[4000,5000,6000];if(S.div==='custom'&&num(S.cd)&&ds.indexOf(num(S.cd))<0)ds.push(num(S.cd));
+ $('cmp').innerHTML=!T.q?'':'<tr><th class="xl">Compare divisors</th>'+ds.map(function(x){return '<th>'+x+(x===d?' (yours)':'')+'</th>'}).join('')+'</tr>'+
+  '<tr><td class="xl">Volumetric weight</td>'+ds.map(function(x){var v=0;S.rows.forEach(function(r){var o=line(r,x);if(o)v+=o.vol});return '<td>'+wout(v)+'</td>'}).join('')+'</tr>'+
+  '<tr><td class="xl">Chargeable weight</td>'+ds.map(function(x){var v=0;S.rows.forEach(function(r){var o=line(r,x);if(o)v+=o.vol});return '<td>'+wout(Math.max(v,T.gross))+'</td>'}).join('')+'</tr>';
+ save()}
+root.addEventListener('input',function(e){var t=e.target;if(t.dataset.k!=null){S.rows[+t.dataset.i][t.dataset.k]=t.value;return results()}if(t.id==='cd'){S.cd=t.value;results()}});
+root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var grp=b.parentNode.id;
+ if(b.dataset.del!=null){S.rows.splice(+b.dataset.del,1);if(!S.rows.length)S.rows.push({name:''});return draw()}
+ if(b.id==='add'){S.rows.push({name:'',q:1});draw();var a=root.querySelectorAll('input[data-k="name"]');a[a.length-1].focus();return}
+ if(grp==='un'&&b.dataset.v!==S.unit){var f=b.dataset.v==='imperial'?1/IN:IN,wf=b.dataset.v==='imperial'?LB:1/LB,cv=function(v,m){var x=parseFloat(v);return isFinite(x)?Math.round(x*m*100)/100:v};
+  S.rows.forEach(function(r){r.l=cv(r.l,f);r.w=cv(r.w,f);r.h=cv(r.h,f);r.g=cv(r.g,wf);r.n=cv(r.n,wf);r.p=cv(r.p,wf)});S.unit=b.dataset.v;return draw()}
+ if(grp==='dv'){S.div=b.dataset.v;draw();if(S.div==='custom')$('cd').focus()}});
+draw();
 })();
 </script>

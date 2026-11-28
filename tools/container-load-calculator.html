@@ -1,82 +1,187 @@
 <!--CSS-->
-.t .field{width:100%;flex:none}
-.t label{display:block;margin:14px 0 6px;font-size:14px}.t label:first-child{margin-top:0}
-.g2,.g3{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.seg button{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:#0b5cff;border-color:#0b5cff;color:#fff}
-.seg button:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--code)}
-.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mute)}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-.tb th,.tb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-.tb th{font-size:12px;color:var(--mute);font-weight:600}
-.tb td:not(:first-child),.tb th:not(:first-child){text-align:right}
-.tb tr.tot td{font-weight:700;border-top:2px solid var(--line)}
-.wrapx{overflow-x:auto}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px;font-size:14px}
+/* Shared Toolzweb calculator look (same as the planner). Colours for light and dark mode. */
+.xw{--xin:#fffbe6;--xinl:#e3cf6e;--xhd:#07142e;--xbad:#f8d0d0;--xbadt:#8f1d1d;--xwarn:#ffe9b3;--xwarnt:#6b4a00;--xgood:#d3f0d6;--xgoodt:#1b5e20;--xblk:#eef3fc;--xacc:#0b5cff}
+@media(prefers-color-scheme:dark){.xw{--xin:#2b2a1c;--xinl:#6b6234;--xhd:#22325a;--xbad:#5a1f24;--xbadt:#ffd0d0;--xwarn:#4d3d12;--xwarnt:#ffe2a0;--xgood:#1c3f24;--xgoodt:#c4f2ca;--xblk:#1c2a48;--xacc:#5b9bff}}
+.xw p.xlead{margin:0 0 6px;color:var(--mute)}
+.xw h3{font-size:16px;margin:22px 0 8px}
+.xw h3:first-child{margin-top:0}
+.xw .xstep{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--xacc);color:#fff;font-size:13px;margin-right:8px}
+.xw .xseg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.xw .xseg button{font:600 13px 'Poppins',sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.xw .xseg button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.xw .xseg button[aria-pressed=true]{border-color:var(--xacc);box-shadow:0 0 0 1px var(--xacc) inset}
+.xw .xseg button:focus-visible,.xw .xbtn:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
+.xw .xsc{overflow-x:auto;margin:8px 0;border-radius:10px}
+.xw table.xt{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;min-width:100%}
+.xw .xt th{background:var(--xhd);color:#fff;font-weight:600;font-size:12px;padding:8px;text-align:center;white-space:normal;vertical-align:bottom;min-width:70px}
+.xw .xt th.xl,.xw .xt td.xl{text-align:left}
+.xw .xt th small{display:block;font-weight:400;opacity:.8}
+.xw .xt td{padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.xw .xt tr.xtot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;padding:8px 6px}
+.xw .xt .xgap{min-width:10px;width:10px;padding:0;border:0;background:transparent}
+.xw .xt input,.xw .xt select,.xw .xin{width:100%;min-width:64px;background:var(--xin);color:var(--ink);border:1px solid var(--xinl);border-radius:6px;padding:6px;font:13px Arial,sans-serif;text-align:center;box-sizing:border-box}
+.xw .xt input.xtxt{text-align:left;min-width:140px}
+.xw .xt input[type=checkbox]{width:18px;min-width:18px;height:18px}
+.xw .xin{width:auto;min-width:90px;text-align:left}
+.xw .xdel{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.xw .xdel:hover{color:#d93636}
+.xw .xbtn{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:8px;border:0;background:var(--xacc);color:#fff;cursor:pointer}
+.xw .xbtn.xgh{background:var(--xblk);color:var(--ink)}
+.xw .xrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.xw .xrow label{display:flex;gap:6px;align-items:center;font-size:14px}
+.xw .xkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.xw .xkpi div{border-radius:12px;padding:12px 14px;background:var(--xblk)}
+.xw .xkpi b{display:block;font-size:22px;line-height:1.2}
+.xw .xkpi span{font-size:12px;color:var(--mute)}
+.xw .xbad{background:var(--xbad)!important;color:var(--xbadt)!important;font-weight:700}
+.xw .xwarn{background:var(--xwarn)!important;color:var(--xwarnt)!important;font-weight:600}
+.xw .xgood{background:var(--xgood)!important;color:var(--xgoodt)!important;font-weight:600}
+.xw .xmsgs{list-style:none;padding:0;margin:10px 0}
+.xw .xmsgs li{padding:9px 12px;border-radius:10px;margin-bottom:6px;font-size:14px}
+.xw .xnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+.xw details.xterms{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.xw details.xterms summary{font-weight:600;cursor:pointer}
+.xw dl.xdl{margin:8px 0 0;font-size:14px}
+.xw dl.xdl dt{font-weight:600;margin-top:8px}
+.xw dl.xdl dd{margin:2px 0 0;color:var(--mute)}
+.xw .xcta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--xblk);border-radius:12px;padding:12px 16px;margin-top:14px}
+.xw .xcta a{font-weight:600}
+.xw .xres td{font-weight:700}
+.xw ol.xhow{font-size:14px;color:var(--mute);padding-left:20px;margin:8px 0 0}
+.xw ol.xhow li{margin:4px 0}
 <!--MARKUP-->
-<section class="card t">
-  <label>Units</label>
-  <div class="seg" id="un" role="group" aria-label="Units"></div>
-  <div class="g3">
-    <div><label for="cl">Carton length (<span class="du">cm</span>)</label><input id="cl" class="field" type="number" step="any" min="0" inputmode="decimal" value="60"></div>
-    <div><label for="cw">Carton width (<span class="du">cm</span>)</label><input id="cw" class="field" type="number" step="any" min="0" inputmode="decimal" value="40"></div>
-    <div><label for="ch">Carton height (<span class="du">cm</span>)</label><input id="ch" class="field" type="number" step="any" min="0" inputmode="decimal" value="40"></div>
+<section class="card xw" id="cl">
+  <p class="xlead">Check whether your cartons and pallets <b>fit in a 20 ft, 40 ft or 40 ft high cube container</b>, even when they are all different sizes. You get an estimate by space, weight and floor area, with clear warnings.</p>
+
+  <h3><span class="xstep">1</span>Units</h3>
+  <div class="xseg" id="un" role="group" aria-label="Units">
+    <button type="button" data-v="metric" aria-pressed="true">cm and kg</button>
+    <button type="button" data-v="imperial" aria-pressed="false">inches and lb</button>
   </div>
-  <div class="g2">
-    <div><label for="wt">Weight per carton (<span class="wu">kg</span>)</label><input id="wt" class="field" type="number" step="any" min="0" inputmode="decimal" value="18"></div>
-    <div><label for="qt">Number of cartons</label><input id="qt" class="field" type="number" step="1" min="1" inputmode="numeric" value="1000"></div>
-  </div>
-  <label class="chk"><input type="checkbox" id="up"> Keep cartons upright (this side up)</label>
-</section>
-<section class="card t">
-  <div class="kpi" id="kpi"></div>
-  <div class="wrapx"><table class="tb" id="tb"></table></div>
-  <p class="note">Container sizes are typical inside measurements and weight limits. Real loads fit a little less because of gaps and pallets. Confirm with your carrier or forwarder.</p>
+
+  <h3><span class="xstep">2</span>Your cartons and pallets</h3>
+  <p class="xnote" style="margin:0 0 4px">One line for each size. Height is the height standing upright. Untick "Can stack" if nothing can go on top (fragile goods, top-heavy pallets).</p>
+  <div class="xsc"><table class="xt" id="tb"></table></div>
+  <div class="xrow"><button type="button" class="xbtn" id="add">+ Add line</button>
+    <label>Usable space <input class="xin" id="fr" type="number" step="1" min="50" max="100" value="85" style="width:80px"> % of the container</label></div>
+
+  <h3><span class="xstep">3</span>Result</h3>
+  <div class="xkpi" id="kpi"></div>
+  <div class="xsc"><table class="xt" id="res"></table></div>
+  <ul class="xmsgs" id="msgs"></ul>
+  <p class="xnote"><b>This is an estimate.</b> It checks total space, weight and floor area, not the exact 3D packing. Real loads depend on how pieces are arranged, packaging strength and local road weight limits. Always confirm with your freight forwarder before booking.</p>
+
+  <details class="xterms" open><summary>How we calculated this</summary>
+    <ol class="xhow">
+      <li><b>Space:</b> total CBM of all pieces divided by the container's inside volume. Only the "usable space" part (85% by default) counts, because gaps between pieces can't be filled.</li>
+      <li><b>Weight:</b> total gross weight divided by the container's maximum payload.</li>
+      <li><b>Floor:</b> stackable pieces are stacked as high as the container allows; pieces that can't stack each take their own floor space. Their floor area is compared with the usable part of the container floor, because pallets never cover the floor perfectly.</li>
+      <li><b>Size checks:</b> each piece is checked against the inside height, length and width, and the door opening.</li>
+      <li><b>Containers needed:</b> the highest of the three (space, weight, floor), rounded up.</li>
+    </ol>
+  </details>
+  <details class="xterms"><summary>What do these words mean?</summary>
+    <dl class="xdl">
+      <dt>CBM</dt><dd>Cubic metres: length x width x height in metres. 1 CBM is a 1 m x 1 m x 1 m cube.</dd>
+      <dt>Payload</dt><dd>The heaviest load a container may carry. Road limits in your country can be lower.</dd>
+      <dt>Inside size</dt><dd>The usable space inside the container walls, smaller than the outside size.</dd>
+      <dt>Door opening</dt><dd>The door is a little smaller than the inside, so tall pallets can fit inside but not through the door.</dd>
+      <dt>Usable space (fill rate)</dt><dd>In practice only about 80 to 90% of a container can be filled, because of gaps between pieces.</dd>
+      <dt>Stackable</dt><dd>Whether other pieces can be loaded on top. Non-stackable pieces use more floor space.</dd>
+      <dt>High cube (HC)</dt><dd>A container about 30 cm (1 ft) taller inside than a standard one.</dd>
+      <dt>FCL / LCL</dt><dd>Full container load (you book the whole container) or less than container load (you share it and pay per CBM).</dd>
+    </dl>
+  </details>
+  <div class="xcta"><span>Need the chargeable weight for air or courier?</span><a href="/volumetric-weight-calculator">Volumetric Weight Calculator &rarr;</a></div>
 </section>
 <!--GUIDE-->
-<h2>How to calculate how many cartons fit in a container</h2>
+<h2>How to check if your goods fit in a container</h2>
 <ol>
   <li>Choose cm and kg, or inches and pounds.</li>
-  <li>Enter the carton size, the weight per carton and how many cartons you have.</li>
-  <li>Tick "keep cartons upright" if they cannot be turned on their side.</li>
-  <li>See how many fit in a 20 ft, 40 ft and 40 ft high cube container, and how many containers you need.</li>
+  <li>Add one line for each carton or pallet size: length, width, height, weight per piece and how many.</li>
+  <li>Untick "Can stack" for pieces that nothing can be put on.</li>
+  <li>Read the result for a 20 ft, 40 ft and 40 ft high cube container: space used, weight, floor area, warnings and how many containers you need.</li>
 </ol>
 <h2>How it works</h2>
-<p>The tool tries every way to turn the carton and counts how many fit along the length, width and height of each container. It then checks the weight limit and shows the smaller of the two numbers.</p>
-<h2>CBM and LCL</h2>
-<p>CBM means cubic meters. Total CBM is the volume of all your cartons. If you ship less than a full container (LCL), freight is often charged per CBM.</p>
+<p>The calculator adds up the volume, weight and floor area of all your pieces and compares them with each container's inside size, door size and payload. Because it does not plan the exact position of every piece, it uses a usable space limit (85% by default) to allow for gaps.</p>
+<h2>CBM, FCL and LCL</h2>
+<p>CBM means cubic metres. Total CBM is the volume of everything you ship. If you ship less than a full container (LCL), freight is often charged per CBM. A full container (FCL) has one price for the whole box.</p>
 <!--FAQ-->
 <details><summary>Is the container load calculator free?</summary><p>Yes. Use it as often as you like, with no sign-up.</p></details>
-<details><summary>How many cartons fit in a 40 ft container?</summary><p>It depends on the carton size and weight. Enter your carton size and the tool shows the number for each container type.</p></details>
-<details><summary>What is a high cube container?</summary><p>A 40 ft high cube is about 30 cm (1 ft) taller inside than a standard 40 ft container, so it fits more tall cartons.</p></details>
-<details><summary>Does it include pallets?</summary><p>No. It packs loose cartons. If you use pallets, enter the pallet size and weight as one carton.</p></details>
-<details><summary>Why is the real number lower?</summary><p>Real loads need gaps, and container walls are not perfectly square. Plan for a little less than the result.</p></details>
+<details><summary>Can I mix pallets and cartons of different sizes?</summary><p>Yes. Add one line for each size with its own weight and quantity. The result covers everything together.</p></details>
+<details><summary>How many pallets fit in a 40 ft container?</summary><p>On the floor, about 23 to 24 standard pallets (120 x 80 cm) or about 20 to 21 pallets of 120 x 100 cm, depending on how they are turned. Stacking can double that if the pallets are stackable and light enough.</p></details>
+<details><summary>What is a high cube container?</summary><p>A 40 ft high cube is about 30 cm (1 ft) taller inside than a standard 40 ft container, so it fits more tall cartons and pallets.</p></details>
+<details><summary>Why is the real number lower?</summary><p>Real loads need gaps, pieces don't always line up, and walls and corrugation take space. That is why the calculator only counts the usable space, 85% by default.</p></details>
+<details><summary>Is the result exact?</summary><p>No. It is a planning estimate. Your freight forwarder can make an exact load plan.</p></details>
 <!--TAIL-->
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var unit='metric';
-var CT=[{n:'20 ft',l:589.8,w:235.2,h:239.3,pay:28200},{n:'40 ft',l:1203.2,w:235.2,h:239.3,pay:26700},{n:'40 ft high cube',l:1203.2,w:235.2,h:269.8,pay:26500}];
-function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
-function orient(d,upright){var a=d[0],b=d[1],c=d[2],o=upright?[[a,b,c],[b,a,c]]:[[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]];return o}
-function fit(ct,d,upright){var best=0;orient(d,upright).forEach(function(o){var k=Math.floor(ct.l/o[0])*Math.floor(ct.w/o[1])*Math.floor(ct.h/o[2]);if(k>best)best=k});return best}
-function calc(d,wkg,qty,upright){var vol=d[0]*d[1]*d[2]/1e6;
- return {vol:vol,totalCbm:vol*qty,totalKg:wkg*qty,rows:CT.map(function(ct){var g=fit(ct,d,upright),w=wkg>0?Math.floor(ct.pay/wkg):Infinity,k=Math.min(g,w),cv=ct.l*ct.w*ct.h/1e6;
-  return {n:ct.n,geo:g,wlim:w,fit:k,limit:k===0?'Does not fit':(w<g?'Weight':'Space'),need:k?Math.ceil(qty/k):0,util:k?k*vol/cv*100:0}})}}
-function render(){var im=unit==='imperial',d=[n('cl'),n('cw'),n('ch')].map(function(x){return im?x*2.54:x}),wkg=im?n('wt')/2.20462:n('wt'),qty=Math.max(1,Math.floor(n('qt'))||1);
- [].forEach.call(document.querySelectorAll('.du'),function(e){e.textContent=im?'in':'cm'});[].forEach.call(document.querySelectorAll('.wu'),function(e){e.textContent=im?'lb':'kg'});
- if(!d[0]||!d[1]||!d[2]){$('kpi').innerHTML='';$('tb').innerHTML='<tr><td>Enter the carton length, width and height.</td></tr>';return}
- var r=calc(d,wkg,qty,$('up').checked),tw=im?r.totalKg*2.20462:r.totalKg;
- $('kpi').innerHTML='<div><b>'+r.totalCbm.toFixed(2)+'</b><span>Total CBM</span></div><div><b>'+Math.round(tw).toLocaleString()+'</b><span>Total weight ('+(im?'lb':'kg')+')</span></div><div><b>'+(r.vol).toFixed(3)+'</b><span>CBM per carton</span></div>';
- $('tb').innerHTML='<tr><th>Container</th><th>Cartons per container</th><th>Limited by</th><th>Containers needed</th><th>Space used</th></tr>'+r.rows.map(function(x){return '<tr><td>'+x.n+'</td><td>'+x.fit.toLocaleString()+'</td><td>'+x.limit+'</td><td>'+(x.need||'-')+'</td><td>'+(x.fit?Math.round(x.util)+'%':'-')+'</td></tr>'}).join('')}
-var un=$('un');[['metric','cm and kg'],['imperial','inches and lb']].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[1];b.setAttribute('aria-pressed',o[0]===unit);
- b.onclick=function(){if(o[0]===unit)return;var f=o[0]==='imperial'?1/2.54:2.54,wf=o[0]==='imperial'?2.20462:1/2.20462;['cl','cw','ch'].forEach(function(i){var v=n(i);if(v)$(i).value=Math.round(v*f*100)/100});var w=n('wt');if(w)$('wt').value=Math.round(w*wf*100)/100;unit=o[0];[].forEach.call(un.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};un.appendChild(b)});
-document.querySelectorAll('.t input').forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render)});
-render();
+var $=function(i){return document.getElementById(i)},root=$('cl'),KEY='tw_cl_v2',IN=2.54,LB=2.20462;
+// Typical inside size, door opening (cm) and max payload (kg). Real containers vary a little.
+var CT=[{n:'20 ft',l:589.8,w:235.2,h:239.3,dw:234,dh:228,pay:28200},{n:'40 ft',l:1203.2,w:235.2,h:239.3,dw:234,dh:228,pay:26700},{n:'40 ft high cube',l:1203.2,w:235.2,h:269.8,dw:234,dh:258.5,pay:26500}];
+var S={unit:'metric',fr:85,rows:[{name:'Euro pallet',l:120,w:80,h:120,kg:450,q:20,st:true},{name:'Carton',l:60,w:40,h:40,kg:15,q:120,st:true},{name:'Fragile pallet',l:120,w:100,h:180,kg:600,q:3,st:false}]};
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.rows)S=sv}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function num(v){var x=parseFloat(v);return isFinite(x)&&x>0?x:0}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function im(){return S.unit==='imperial'}
+function DU(){return im()?'in':'cm'}function WU(){return im()?'lb':'kg'}
+function w(kg){return Math.round(im()?kg*LB:kg).toLocaleString()+' '+WU()}
+function pieces(){var k=im()?IN:1,wk=im()?1/LB:1;return S.rows.map(function(r,i){var L=num(r.l)*k,W=num(r.w)*k,H=num(r.h)*k,q=Math.floor(num(r.q));
+ return (L&&W&&H&&q)?{i:i,name:r.name||'line '+(i+1),L:Math.max(L,W),W:Math.min(L,W),H:H,kg:num(r.kg)*wk,q:q,st:!!r.st}:null}).filter(Boolean)}
+function evalCt(ct,P,fill){var vol=0,kg=0,floor=0,block=[];
+ P.forEach(function(p){vol+=p.L*p.W*p.H/1e6*p.q;kg+=p.kg*p.q;
+  var lv=p.st?Math.max(1,Math.floor(ct.h/p.H)):1;floor+=Math.ceil(p.q/lv)*p.L*p.W/1e4;
+  if(p.H>ct.h)block.push('"'+p.name+'" is taller than the inside height');
+  else if(p.H>ct.dh)block.push('"'+p.name+'" is taller than the door opening');
+  if(p.W>ct.w)block.push('"'+p.name+'" is wider than the container');else if(p.W>ct.dw)block.push('"'+p.name+'" is wider than the door');
+  if(p.L>ct.l)block.push('"'+p.name+'" is longer than the container')});
+ var cap=ct.l*ct.w*ct.h/1e6,fcap=ct.l*ct.w/1e4,pv=vol/(cap*fill),pw=kg/ct.pay,pf=floor/(fcap*fill),need=block.length?0:Math.max(1,Math.ceil(pv-1e-9),Math.ceil(pw-1e-9),Math.ceil(pf-1e-9));
+ var status=block.length?'Does not fit':(need>1?'Needs '+need+' containers':(Math.max(pv,pw,pf)>0.9?'Fits, but tight':'Fits (estimate)'));
+ return {cap:cap,vol:vol,kg:kg,floor:floor,pv:pv,pw:pw,pf:pf,need:need,block:block,status:status,cls:block.length||need>1?'xbad':Math.max(pv,pw,pf)>0.9?'xwarn':'xgood'}}
+function draw(){
+ [].forEach.call($('un').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===S.unit)});$('fr').value=S.fr;
+ var inp=function(i,k){var r=S.rows[i];if(k==='st')return '<td><input type="checkbox" data-i="'+i+'" data-k="st" '+(r.st?'checked':'')+'></td>';
+  return '<td><input data-i="'+i+'" data-k="'+k+'" '+(k==='name'?'class="xtxt" type="text" placeholder="e.g. Pallet"':'type="number" step="any" min="0" inputmode="decimal"')+' value="'+esc(r[k])+'"></td>'};
+ $('tb').innerHTML='<tr><th class="xl">Description</th><th>Length<small>'+DU()+'</small></th><th>Width<small>'+DU()+'</small></th><th>Height<small>'+DU()+' upright</small></th><th>Gross weight<small>'+WU()+' per piece</small></th><th>How many</th><th>Can stack</th>'+
+  '<td class="xgap"></td><th>CBM<small>total</small></th><th>Weight<small>total</small></th><th></th></tr>'+
+  S.rows.map(function(r,i){return '<tr>'+inp(i,'name')+inp(i,'l')+inp(i,'w')+inp(i,'h')+inp(i,'kg')+inp(i,'q')+inp(i,'st')+'<td class="xgap"></td><td data-o="cbm'+i+'"></td><td data-o="kg'+i+'"></td><td><button type="button" class="xdel" data-del="'+i+'" title="Remove line">&times;</button></td></tr>'}).join('')+
+  '<tr class="xtot"><td class="xl">Total</td><td></td><td></td><td></td><td></td><td id="tq"></td><td></td><td class="xgap"></td><td id="tcbm"></td><td id="tkg"></td><td></td></tr>';
+ results()}
+function pc(x){return Math.round(x*100)+'%'}
+function results(){var P=pieces(),fill=Math.min(1,Math.max(.5,num(S.fr)/100||.85)),msgs=[];
+ S.rows.forEach(function(r,i){var p=P.filter(function(x){return x.i===i})[0];root.querySelector('[data-o="cbm'+i+'"]').textContent=p?(p.L*p.W*p.H/1e6*p.q).toFixed(2):'';root.querySelector('[data-o="kg'+i+'"]').textContent=p?w(p.kg*p.q):'';
+  if(!p&&(r.l||r.w||r.h||r.kg))msgs.push(['xwarn','Fill in the size and how many for '+esc(r.name||'line '+(i+1))+'. It is not counted yet.']);
+  if(p&&!p.kg)msgs.push(['xwarn','No weight for "'+esc(p.name)+'". The weight check will be too low.'])});
+ var tq=0,tc=0,tk=0;P.forEach(function(p){tq+=p.q;tc+=p.L*p.W*p.H/1e6*p.q;tk+=p.kg*p.q});
+ $('tq').textContent=tq||'';$('tcbm').textContent=tc?tc.toFixed(2):'';$('tkg').textContent=tk?w(tk):'';
+ if(!P.length){$('kpi').innerHTML='';$('res').innerHTML='';$('msgs').innerHTML=msgs.map(function(m){return '<li class="'+m[0]+'">'+m[1]+'</li>'}).join('');return save()}
+ var R=CT.map(function(ct){return evalCt(ct,P,fill)});
+ $('kpi').innerHTML='<div><b>'+tq.toLocaleString()+'</b><span>Pieces</span></div><div><b>'+tc.toFixed(2)+'</b><span>Total CBM'+(im()?' ('+(tc*35.3147).toFixed(0)+' cu ft)':'')+'</span></div><div><b>'+w(tk)+'</b><span>Total gross weight</span></div><div><b>'+R[1].floor.toFixed(1)+' m&sup2;</b><span>Floor space needed (40 ft height)</span></div>';
+ var cell=function(x,lim){var c=x>1?'xbad':x>lim?'xwarn':'';return '<td class="'+c+'">'+pc(x)+'</td>'};
+ $('res').innerHTML='<tr><th class="xl"></th>'+CT.map(function(c){return '<th>'+c.n+'<small>'+(c.l/100).toFixed(1)+' x '+(c.w/100).toFixed(2)+' x '+(c.h/100).toFixed(2)+' m inside</small></th>'}).join('')+'</tr>'+
+  '<tr><td class="xl">Space used <small class="xnote">(of usable '+Math.round(fill*100)+'%)</small></td>'+R.map(function(r){return cell(r.pv,.9)}).join('')+'</tr>'+
+  '<tr><td class="xl">Weight used <small class="xnote">(of max payload)</small></td>'+R.map(function(r){return cell(r.pw,.9)}).join('')+'</tr>'+
+  '<tr><td class="xl">Floor used <small class="xnote">(of usable floor)</small></td>'+R.map(function(r){return cell(r.pf,.9)}).join('')+'</tr>'+
+  '<tr><td class="xl">Max payload</td>'+CT.map(function(c){return '<td>'+w(c.pay)+'</td>'}).join('')+'</tr>'+
+  '<tr><td class="xl">Containers needed</td>'+R.map(function(r){return '<td><b>'+(r.need||'-')+'</b></td>'}).join('')+'</tr>'+
+  '<tr class="xres"><td class="xl">Result</td>'+R.map(function(r){return '<td class="'+r.cls+'">'+r.status+'</td>'}).join('')+'</tr>';
+ var seen={};R.forEach(function(r,j){r.block.forEach(function(b){var k=b.replace(/ (opening|container)$/,'');(seen[b]=seen[b]||[]).push(CT[j].n)})});
+ Object.keys(seen).forEach(function(b){msgs.push(['xbad',esc(b)+' ('+seen[b].join(', ')+').'])});
+ R.forEach(function(r,j){if(!r.block.length&&r.pw>1)msgs.push(['xbad','Too heavy for one '+CT[j].n+': '+w(r.kg)+' is more than the '+w(CT[j].pay)+' payload.']);
+  else if(!r.block.length&&r.pw>.9&&r.pw<=1)msgs.push(['xwarn','Close to the weight limit of a '+CT[j].n+'. Road weight limits in your country may be lower.'])});
+ P.forEach(function(p){if(p.st&&Math.floor(CT[1].h/p.H)<2&&Math.floor(CT[2].h/p.H)>=2)msgs.push(['xwarn','"'+esc(p.name)+'" can only stack 2 high in a high cube (inside height '+(im()?Math.round(CT[2].h/IN)+' in':Math.round(CT[2].h)+' cm')+'). In a standard container they stand one high.'])});
+ if(P.some(function(p){return !p.st}))msgs.push(['xwarn','Some pieces cannot be stacked, so they need more floor space.']);
+ if(R[1].pw>.5&&R[1].pv<.5)msgs.push(['xwarn','Heavy, dense load: spread the weight evenly over the floor, not all at one end.']);
+ $('msgs').innerHTML=msgs.map(function(m){return '<li class="'+m[0]+'">'+m[1]+'</li>'}).join('');
+ save()}
+root.addEventListener('input',function(e){var t=e.target;if(t.dataset.k!=null){S.rows[+t.dataset.i][t.dataset.k]=t.type==='checkbox'?t.checked:t.value;return results()}if(t.id==='fr'){S.fr=t.value;results()}});
+root.addEventListener('change',function(e){var t=e.target;if(t.type==='checkbox'&&t.dataset.k){S.rows[+t.dataset.i].st=t.checked;results()}});
+root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!=null){S.rows.splice(+b.dataset.del,1);if(!S.rows.length)S.rows.push({name:'',st:true});return draw()}
+ if(b.id==='add'){S.rows.push({name:'',q:1,st:true});draw();var a=root.querySelectorAll('input[data-k="name"]');a[a.length-1].focus();return}
+ if(b.parentNode.id==='un'&&b.dataset.v!==S.unit){var f=b.dataset.v==='imperial'?1/IN:IN,wf=b.dataset.v==='imperial'?LB:1/LB,cv=function(v,m){var x=parseFloat(v);return isFinite(x)?Math.round(x*m*100)/100:v};
+  S.rows.forEach(function(r){r.l=cv(r.l,f);r.w=cv(r.w,f);r.h=cv(r.h,f);r.kg=cv(r.kg,wf)});S.unit=b.dataset.v;draw()}});
+draw();
 })();
 </script>

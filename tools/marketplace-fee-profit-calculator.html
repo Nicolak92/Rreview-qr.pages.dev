@@ -1,58 +1,104 @@
 <!--CSS-->
-.t .field{width:100%;flex:none}
-.t label{display:block;margin:14px 0 6px;font-size:14px}.t label:first-child{margin-top:0}
-.g2,.g3{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.seg button{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:#0b5cff;border-color:#0b5cff;color:#fff}
-.seg button:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--code)}
-.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mute)}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-.tb th,.tb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-.tb th{font-size:12px;color:var(--mute);font-weight:600}
-.tb td:not(:first-child),.tb th:not(:first-child){text-align:right}
-.tb tr.tot td{font-weight:700;border-top:2px solid var(--line)}
-.wrapx{overflow-x:auto}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px;font-size:14px}
+/* Shared Toolzweb calculator look (same as the planner). Colours for light and dark mode. */
+.xw{--xin:#fffbe6;--xinl:#e3cf6e;--xhd:#07142e;--xbad:#f8d0d0;--xbadt:#8f1d1d;--xwarn:#ffe9b3;--xwarnt:#6b4a00;--xgood:#d3f0d6;--xgoodt:#1b5e20;--xblk:#eef3fc;--xacc:#0b5cff}
+@media(prefers-color-scheme:dark){.xw{--xin:#2b2a1c;--xinl:#6b6234;--xhd:#22325a;--xbad:#5a1f24;--xbadt:#ffd0d0;--xwarn:#4d3d12;--xwarnt:#ffe2a0;--xgood:#1c3f24;--xgoodt:#c4f2ca;--xblk:#1c2a48;--xacc:#5b9bff}}
+.xw p.xlead{margin:0 0 6px;color:var(--mute)}
+.xw h3{font-size:16px;margin:22px 0 8px}
+.xw h3:first-child{margin-top:0}
+.xw .xstep{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--xacc);color:#fff;font-size:13px;margin-right:8px}
+.xw .xseg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.xw .xseg button{font:600 13px 'Poppins',sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.xw .xseg button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.xw .xseg button[aria-pressed=true]{border-color:var(--xacc);box-shadow:0 0 0 1px var(--xacc) inset}
+.xw .xseg button:focus-visible,.xw .xbtn:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
+.xw .xsc{overflow-x:auto;margin:8px 0;border-radius:10px}
+.xw table.xt{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;min-width:100%}
+.xw .xt th{background:var(--xhd);color:#fff;font-weight:600;font-size:12px;padding:8px;text-align:center;white-space:normal;vertical-align:bottom;min-width:70px}
+.xw .xt th.xl,.xw .xt td.xl{text-align:left}
+.xw .xt th small{display:block;font-weight:400;opacity:.8}
+.xw .xt td{padding:3px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.xw .xt tr.xtot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;padding:8px 6px}
+.xw .xt .xgap{min-width:10px;width:10px;padding:0;border:0;background:transparent}
+.xw .xt input,.xw .xt select,.xw .xin{width:100%;min-width:64px;background:var(--xin);color:var(--ink);border:1px solid var(--xinl);border-radius:6px;padding:6px;font:13px Arial,sans-serif;text-align:center;box-sizing:border-box}
+.xw .xt input.xtxt{text-align:left;min-width:140px}
+.xw .xt input[type=checkbox]{width:18px;min-width:18px;height:18px}
+.xw .xin{width:auto;min-width:90px;text-align:left}
+.xw .xdel{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.xw .xdel:hover{color:#d93636}
+.xw .xbtn{font:600 13px 'Poppins',sans-serif;padding:8px 14px;border-radius:8px;border:0;background:var(--xacc);color:#fff;cursor:pointer}
+.xw .xbtn.xgh{background:var(--xblk);color:var(--ink)}
+.xw .xrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.xw .xrow label{display:flex;gap:6px;align-items:center;font-size:14px}
+.xw .xkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.xw .xkpi div{border-radius:12px;padding:12px 14px;background:var(--xblk)}
+.xw .xkpi b{display:block;font-size:22px;line-height:1.2}
+.xw .xkpi span{font-size:12px;color:var(--mute)}
+.xw .xbad{background:var(--xbad)!important;color:var(--xbadt)!important;font-weight:700}
+.xw .xwarn{background:var(--xwarn)!important;color:var(--xwarnt)!important;font-weight:600}
+.xw .xgood{background:var(--xgood)!important;color:var(--xgoodt)!important;font-weight:600}
+.xw .xmsgs{list-style:none;padding:0;margin:10px 0}
+.xw .xmsgs li{padding:9px 12px;border-radius:10px;margin-bottom:6px;font-size:14px}
+.xw .xnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+.xw details.xterms{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.xw details.xterms summary{font-weight:600;cursor:pointer}
+.xw dl.xdl{margin:8px 0 0;font-size:14px}
+.xw dl.xdl dt{font-weight:600;margin-top:8px}
+.xw dl.xdl dd{margin:2px 0 0;color:var(--mute)}
+.xw .xcta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--xblk);border-radius:12px;padding:12px 16px;margin-top:14px}
+.xw .xcta a{font-weight:600}
+.xw .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.xw .xgrid label{display:block;font-size:14px}
+.xw .xgrid .xin{width:100%;margin-top:5px}
+.xw .xt td:last-child{text-align:right}
 <!--MARKUP-->
-<section class="card t">
-  <label>Start from an example (edit the fees to match yours)</label>
-  <div class="seg" id="ps" role="group" aria-label="Fee examples"></div>
-  <div class="g3">
-    <div><label for="cu">Currency symbol</label><input id="cu" class="field" type="text" value="$" maxlength="4"></div>
-    <div><label for="pr">Selling price</label><input id="pr" class="field" type="number" step="any" min="0" inputmode="decimal" value="30"></div>
-    <div><label for="sh">Shipping charged to buyer</label><input id="sh" class="field" type="number" step="any" min="0" inputmode="decimal" value="5"></div>
-    <div><label for="cg">Item cost</label><input id="cg" class="field" type="number" step="any" min="0" inputmode="decimal" value="9"></div>
-    <div><label for="sc">Shipping cost you pay</label><input id="sc" class="field" type="number" step="any" min="0" inputmode="decimal" value="5"></div>
-    <div><label for="pk">Packaging and other costs</label><input id="pk" class="field" type="number" step="any" min="0" inputmode="decimal" value="1"></div>
+<section class="card xw" id="mf">
+  <p class="xlead">See how much money you <b>really keep</b> from each sale on Etsy, eBay, Amazon, Shopify or any marketplace, after their fees, shipping and your costs. It also shows the lowest price you can sell at, and the price you need for the margin you want.</p>
+
+  <h3><span class="xstep">1</span>Your sale and your costs</h3>
+  <div class="xgrid">
+    <label>Currency symbol <input class="xin" id="cu" type="text" value="$" maxlength="4"></label>
+    <label>Selling price <input class="xin" id="pr" type="number" step="any" min="0" inputmode="decimal" value="30"></label>
+    <label>Shipping you charge the buyer <input class="xin" id="sh" type="number" step="any" min="0" inputmode="decimal" value="5"></label>
+    <label>What the item costs you <input class="xin" id="cg" type="number" step="any" min="0" inputmode="decimal" value="9"></label>
+    <label>Shipping you pay <input class="xin" id="sc" type="number" step="any" min="0" inputmode="decimal" value="5"></label>
+    <label>Packaging and other costs <input class="xin" id="pk" type="number" step="any" min="0" inputmode="decimal" value="1"></label>
   </div>
-  <h2 style="margin:22px 0 0;font-size:18px">Fees</h2>
-  <div class="g3">
-    <div><label for="mp">Marketplace fee (%)</label><input id="mp" class="field" type="number" step="any" min="0" inputmode="decimal" value="6.5"></div>
-    <div><label for="pp">Payment fee (%)</label><input id="pp" class="field" type="number" step="any" min="0" inputmode="decimal" value="3"></div>
-    <div><label for="pf">Payment fee, fixed per order</label><input id="pf" class="field" type="number" step="any" min="0" inputmode="decimal" value="0.25"></div>
-    <div><label for="lf">Listing fee per sale</label><input id="lf" class="field" type="number" step="any" min="0" inputmode="decimal" value="0.2"></div>
-    <div><label for="ad">Ads (% of sale)</label><input id="ad" class="field" type="number" step="any" min="0" inputmode="decimal" value="0"></div>
-    <div><label for="tm">Target profit margin (%)</label><input id="tm" class="field" type="number" step="any" min="0" max="90" inputmode="decimal" value="30"></div>
+
+  <h3><span class="xstep">2</span>The marketplace's fees</h3>
+  <p class="xnote" style="margin:0 0 4px">Quick start: these buttons fill in <b>typical</b> fees for each marketplace. Fees change often and differ by country and plan, so check your marketplace's fee page and edit the numbers.</p>
+  <div class="xseg" id="ps" role="group" aria-label="Fill in typical fees"></div>
+  <div class="xgrid">
+    <label>Marketplace fee (% of sale) <input class="xin" id="mp" type="number" step="any" min="0" inputmode="decimal" value="6.5"></label>
+    <label>Payment fee (%) <input class="xin" id="pp" type="number" step="any" min="0" inputmode="decimal" value="3"></label>
+    <label>Payment fee, fixed per order <input class="xin" id="pf" type="number" step="any" min="0" inputmode="decimal" value="0.25"></label>
+    <label>Listing fee per sale <input class="xin" id="lf" type="number" step="any" min="0" inputmode="decimal" value="0.2"></label>
+    <label>Ads (% of sale) <input class="xin" id="ad" type="number" step="any" min="0" inputmode="decimal" value="0"></label>
+    <label>Profit margin you want (%) <input class="xin" id="tm" type="number" step="any" min="0" max="90" inputmode="decimal" value="30"></label>
   </div>
-  <label class="chk"><input type="checkbox" id="fs" checked> Percentage fees also apply to the shipping I charge</label>
-</section>
-<section class="card t">
-  <div class="kpi" id="kpi"></div>
-  <div class="wrapx"><table class="tb" id="tb"></table></div>
-  <p class="note">The examples are only starting points. Fees change often and differ by country, category, seller plan and payment method. Check your marketplace's current fee page and edit the numbers.</p>
+  <div class="xrow"><label><input type="checkbox" id="fs" checked> The % fees are also charged on the shipping I charge the buyer</label></div>
+
+  <h3><span class="xstep">3</span>Result</h3>
+  <div class="xkpi" id="kpi"></div>
+  <div class="xsc"><table class="xt" id="tb"></table></div>
+
+  <details class="xterms"><summary>What do these words mean?</summary>
+    <dl class="xdl">
+      <dt>Profit per sale</dt><dd>What you keep after all fees and costs.</dd>
+      <dt>Margin</dt><dd>Profit divided by the money you receive from the buyer.</dd>
+      <dt>Markup</dt><dd>Profit divided by your costs. A 50% markup is only a 33% margin.</dd>
+      <dt>Break-even price</dt><dd>The lowest selling price at which you make zero profit.</dd>
+      <dt>Payment fee</dt><dd>The card or payment processing fee, usually a % plus a small fixed amount per order.</dd>
+    </dl>
+  </details>
+  <div class="xcta"><span>Importing your products? Find the true cost per unit first.</span><a href="/landed-cost-calculator">Landed Cost Calculator &rarr;</a></div>
 </section>
 <!--GUIDE-->
 <h2>How to calculate your profit after marketplace fees</h2>
 <ol>
-  <li>Enter your selling price, shipping, and what the item costs you.</li>
-  <li>Enter your marketplace and payment fees, or start from an example and edit it.</li>
+  <li>Enter your selling price, the shipping you charge, and what the item and shipping cost you.</li>
+  <li>Enter your marketplace and payment fees, or click a marketplace to fill in typical fees and then edit them.</li>
   <li>Read your profit per sale, margin and markup.</li>
-  <li>Check the break-even price and the price needed for your target margin.</li>
+  <li>Check the break-even price and the price needed for the margin you want.</li>
 </ol>
 <h2>What fees to include</h2>
 <ul>
@@ -65,26 +111,29 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 <p><b>Margin</b> is profit divided by the money you receive. <b>Markup</b> is profit divided by your cost. A 50% markup is only a 33% margin.</p>
 <!--FAQ-->
 <details><summary>Is the marketplace fee calculator free?</summary><p>Yes. Use it as often as you like, with no sign-up.</p></details>
-<details><summary>Does it work for Etsy, eBay, Amazon and Shopify?</summary><p>Yes. It works for any marketplace. Enter the fee rates for the one you use, or start from an example and edit it.</p></details>
-<details><summary>Are the example fees up to date?</summary><p>They are only examples. Marketplace fees change, so always check the current rates on the marketplace's own fee page.</p></details>
+<details><summary>What does this calculator do?</summary><p>It shows how much money you keep from a sale after the marketplace's fees, payment fees, shipping and your costs, plus your break-even price and the price for your target margin.</p></details>
+<details><summary>Does it work for Etsy, eBay, Amazon and Shopify?</summary><p>Yes. It works for any marketplace. Enter the fee rates for the one you use, or click a marketplace to fill in typical fees and edit them.</p></details>
+<details><summary>Are the example fees up to date?</summary><p>They are only typical starting points. Marketplace fees change, so always check the current rates on the marketplace's own fee page.</p></details>
 <details><summary>What is the break-even price?</summary><p>It is the lowest selling price at which you make zero profit after all fees and costs.</p></details>
 <details><summary>How is the target price worked out?</summary><p>The tool finds the price that gives your chosen profit margin after fees, shipping and costs.</p></details>
 <!--TAIL-->
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var P={etsy:['Etsy example',{mp:6.5,pp:3,pf:.25,lf:.2,ad:0}],ebay:['eBay example',{mp:13.25,pp:0,pf:.3,lf:0,ad:0}],amazon:['Amazon referral example',{mp:15,pp:0,pf:0,lf:0,ad:0}],shopify:['Shopify + cards example',{mp:0,pp:2.9,pf:.3,lf:0,ad:0}]};
+var $=function(i){return document.getElementById(i)},root=$('mf');
+var P={etsy:['Etsy',{mp:6.5,pp:3,pf:.25,lf:.2,ad:0}],ebay:['eBay',{mp:13.25,pp:0,pf:.3,lf:0,ad:0}],amazon:['Amazon',{mp:15,pp:0,pf:0,lf:0,ad:0}],shopify:['Shopify (cards)',{mp:0,pp:2.9,pf:.3,lf:0,ad:0}]};
 function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
 function calc(o){var R=o.pr+o.sh,fm=(o.mp+o.pp)/100,a=o.ad/100,base=o.fs?R:o.pr,fee=base*fm+o.pf+o.lf+o.pr*a,costs=o.cg+o.sc+o.pk,profit=R-fee-costs,F=o.pf+o.lf+costs;
  function priceFor(m){return (F-o.sh*(1-(o.fs?fm:0)-m))/(1-fm-a-m)}
- return {R:R,fee:fee,costs:costs,profit:profit,margin:R?profit/R*100:0,markup:costs?profit/costs*100:0,be:priceFor(0),tp:priceFor(o.tm/100),priceFor:priceFor}}
+ return {R:R,fee:fee,costs:costs,profit:profit,margin:R?profit/R*100:0,markup:costs?profit/costs*100:0,be:priceFor(0),tp:priceFor(o.tm/100)}}
 function f(x,cu){return (x<0?'-':'')+cu+Math.abs(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
 function render(){var cu=$('cu').value||'',o={pr:n('pr'),sh:n('sh'),cg:n('cg'),sc:n('sc'),pk:n('pk'),mp:n('mp'),pp:n('pp'),pf:n('pf'),lf:n('lf'),ad:n('ad'),tm:Math.min(90,n('tm')),fs:$('fs').checked},r=calc(o);
- var feeP=o.fs?(o.pr+o.sh)*(o.mp+o.pp)/100:o.pr*(o.mp+o.pp)/100;
- $('kpi').innerHTML='<div><b>'+f(r.profit,cu)+'</b><span>Profit per sale</span></div><div><b>'+(Math.round(r.margin*10)/10)+'%</b><span>Margin</span></div><div><b>'+(Math.round(r.markup*10)/10)+'%</b><span>Markup on cost</span></div><div><b>'+f(r.be,cu)+'</b><span>Break-even price</span></div><div><b>'+f(r.tp,cu)+'</b><span>Price for '+o.tm+'% margin</span></div>';
- $('tb').innerHTML='<tr><th>Item</th><th>Amount</th></tr><tr><td>Money from buyer (price + shipping)</td><td>'+f(r.R,cu)+'</td></tr><tr><td>Marketplace and payment percentage fees</td><td>-'+f(feeP,cu)+'</td></tr><tr><td>Fixed fees (payment + listing)</td><td>-'+f(o.pf+o.lf,cu)+'</td></tr><tr><td>Ads</td><td>-'+f(o.pr*o.ad/100,cu)+'</td></tr><tr><td>Item cost</td><td>-'+f(o.cg,cu)+'</td></tr><tr><td>Shipping you pay</td><td>-'+f(o.sc,cu)+'</td></tr><tr><td>Packaging and other</td><td>-'+f(o.pk,cu)+'</td></tr><tr class="tot"><td>Profit</td><td>'+f(r.profit,cu)+'</td></tr>'}
-var ps=$('ps');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=P[k][0];b.onclick=function(){var v=P[k][1];Object.keys(v).forEach(function(i){$(i).value=v[i]});render()};ps.appendChild(b)});
-document.querySelectorAll('.t input').forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render)});
+ var feeP=o.fs?(o.pr+o.sh)*(o.mp+o.pp)/100:o.pr*(o.mp+o.pp)/100,pc=r.profit<0?'xbad':r.margin<o.tm?'xwarn':'xgood';
+ $('kpi').innerHTML='<div class="'+pc+'"><b>'+f(r.profit,cu)+'</b><span>Profit per sale</span></div><div><b>'+(Math.round(r.margin*10)/10)+'%</b><span>Margin</span></div><div><b>'+(Math.round(r.markup*10)/10)+'%</b><span>Markup on cost</span></div><div><b>'+f(r.be,cu)+'</b><span>Break-even price (zero profit)</span></div><div><b>'+f(r.tp,cu)+'</b><span>Price for a '+o.tm+'% margin</span></div>';
+ $('tb').innerHTML='<tr><th class="xl">Where the money goes</th><th>Amount</th></tr><tr><td class="xl">Money from the buyer (price + shipping)</td><td>'+f(r.R,cu)+'</td></tr><tr><td class="xl">Marketplace and payment % fees</td><td>-'+f(feeP,cu)+'</td></tr><tr><td class="xl">Fixed fees (payment + listing)</td><td>-'+f(o.pf+o.lf,cu)+'</td></tr><tr><td class="xl">Ads</td><td>-'+f(o.pr*o.ad/100,cu)+'</td></tr><tr><td class="xl">Item cost</td><td>-'+f(o.cg,cu)+'</td></tr><tr><td class="xl">Shipping you pay</td><td>-'+f(o.sc,cu)+'</td></tr><tr><td class="xl">Packaging and other</td><td>-'+f(o.pk,cu)+'</td></tr><tr class="xtot"><td class="xl">Profit you keep</td><td class="'+pc+'">'+f(r.profit,cu)+'</td></tr>'}
+var ps=$('ps');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='Use '+P[k][0]+' fees<small>typical, edit to match yours</small>';
+ b.onclick=function(){var v=P[k][1];Object.keys(v).forEach(function(i){$(i).value=v[i]});[].forEach.call(ps.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};ps.appendChild(b)});
+root.addEventListener('input',function(e){if(['mp','pp','pf','lf','ad'].indexOf(e.target.id)>=0)[].forEach.call(ps.children,function(x){x.setAttribute('aria-pressed','false')});render()});
+root.addEventListener('change',render);
 render();
 })();
 </script>

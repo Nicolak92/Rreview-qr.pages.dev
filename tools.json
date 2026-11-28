@@ -310,9 +310,9 @@
         "items": []
       },
       "related": [
+        "planner",
         "landed-cost-calculator",
-        "container-load-calculator",
-        "marketplace-fee-profit-calculator"
+        "container-load-calculator"
       ]
     },
     {
@@ -380,6 +380,14 @@
         "volumetric-weight-calculator",
         "reorder-point-calculator"
       ]
+    },
+    {
+      "slug": "planner",
+      "name": "Kit & Bundle Inventory Planner",
+      "category": "sellers-supply-chain",
+      "description": "Free stock planner for kits, bundles and spare parts: see what to order, when you run short and what it costs.",
+      "status": "live",
+      "app": true
     },
     {
       "slug": "podcast-name-generator",
@@ -595,14 +603,6 @@
       "affiliate": {
         "items": []
       },
-      {
-  "slug": "planner",
-  "name": "Kit & Bundle Inventory Planner",
-  "category": "sellers-supply-chain",
-  "status": "live",
-  "app": true,
-  "description": "Free stock planner for kits, bundles and spare parts: see what to order, when you run short and what it costs."
-}
       "related": [
         "meta-description-generator",
         "utm-link-builder",

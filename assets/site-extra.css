@@ -44,3 +44,4 @@ a.tc:focus-visible{outline:3px solid #13a8ff;outline-offset:2px}
 @media (max-width:620px){.top .links{gap:10px}}
 
 .signup{min-height:200px}
+.xw .xcta a, .xw .xcta a:visited { color: var(--xacc); }

@@ -118,79 +118,30 @@ export async function handlePlanner(req, env, u) {
   return json({error: 'Not found.'}, 404);
 }
 
-// ---------------- The page (part one: sign-in + saving test) ----------------
+// ---------------- The page shell: the app itself is in the planner-app folder ----------------
+// To force browsers to load new versions of the app files, raise V (1, 2, 3...).
+const V = 1;
 const PAGE = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit & Bundle Stock Planner | Toolzweb</title>
-<meta name="description" content="Plan stock for kits, bundles and spare parts. Sign in with Google and your planner is saved online.">
+<meta name="description" content="Plan stock for kits, bundles and spare parts: what to order, when you run short and what it costs. Free, sign in with Google.">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
-<style>
-.pl{max-width:720px;margin:0 auto;padding:24px 16px}
-.pl .card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(7,20,46,.08);margin-bottom:16px}
-.pl h1{margin:0 0 6px}
-.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #c6c9d0;border-radius:24px;padding:10px 20px;font:600 15px Poppins,Arial,sans-serif;color:#1f1f1f;text-decoration:none;cursor:pointer}
-.gbtn:hover{background:#f6f8fb}
-.btn{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 14px Poppins,Arial,sans-serif;cursor:pointer}
-.btn.ghost{background:#eef3fc;color:#07142e}
-.muted{color:#5b6475;font-size:14px}
-.err{background:#fdecec;color:#9b1c1c;padding:10px 14px;border-radius:8px;margin-bottom:12px}
-.ok{color:#1e7d32;font-weight:600}
-textarea{width:100%;min-height:80px;border:1px solid #c6c9d0;border-radius:8px;padding:10px;font:14px Arial,sans-serif;box-sizing:border-box}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-</style>
+<link rel="stylesheet" href="/app/style.css?v=${V}">
+<script defer src="/app/settings.js?v=${V}"></script>
+<script defer src="/app/core.js?v=${V}"></script>
+<script defer src="/app/items.js?v=${V}"></script>
+<script defer src="/app/kits.js?v=${V}"></script>
+<script defer src="/app/stock.js?v=${V}"></script>
+<script defer src="/app/plan.js?v=${V}"></script>
 </head>
 <body>
-<nav class="top" aria-label="Main"><a class="brand" href="/"><span>Toolzweb</span></a><div class="links"><a href="/">All tools</a></div></nav>
-<main class="pl">
-  <div id="msg"></div>
-  <section class="card">
-    <h1>Kit & Bundle Stock Planner</h1>
-    <p class="muted">Plan stock for kits, bundles and spare parts. Sign in with Google and your planner is saved online, on any device.</p>
-    <div id="out" style="display:none">
-      <a class="gbtn" href="/api/auth/login">
-        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
-        Sign in with Google</a>
-      <p class="muted" style="margin-top:12px">We only use your name and email to keep your planner private to you.</p>
-    </div>
-    <div id="in" style="display:none">
-      <p>Signed in as <b id="who"></b></p>
-      <a class="btn ghost" href="/api/auth/logout" style="text-decoration:none">Sign out</a>
-    </div>
-  </section>
-  <section class="card" id="test" style="display:none">
-    <h2 style="margin-top:0">Saving test</h2>
-    <p class="muted">The full planner screens are coming next. For now, type something, save it, then refresh the page or open it on your phone: it should still be here.</p>
-    <textarea id="note" placeholder="Type a test note..."></textarea>
-    <div class="row"><button class="btn" id="save">Save online</button><span id="st" class="muted"></span></div>
-  </section>
-</main>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var e=new URLSearchParams(location.search).get('error');
-  if(e){$('msg').innerHTML='<div class="err"></div>';$('msg').firstChild.textContent=e;history.replaceState(null,'','/planner')}
-  fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(m){
-    if(!m.signedIn){$('out').style.display='block';return}
-    $('in').style.display='block';$('who').textContent=(m.name||'')+' ('+m.email+')';$('test').style.display='block';
-    fetch('/api/planner/data').then(function(r){return r.json()}).then(function(d){
-      if(d.data&&d.data.note!=null){$('note').value=d.data.note;$('st').textContent='Last saved '+new Date(d.updated_at).toLocaleString()}
-    });
-  }).catch(function(){$('out').style.display='block'});
-  $('save').onclick=function(){
-    $('st').textContent='Saving...';
-    fetch('/api/planner/data',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({note:$('note').value})})
-      .then(function(r){return r.json()}).then(function(d){
-        if(d.ok){$('st').className='ok';$('st').textContent='Saved '+new Date(d.updated_at).toLocaleTimeString()}
-        else{$('st').className='muted';$('st').textContent=d.error||'Could not save.'}
-      }).catch(function(){$('st').textContent='Could not save. Check your connection.'});
-  };
-})();
-</script>
+<div class="wrap" id="app"><p class="muted">Loading...</p></div>
 </body>
 </html>`;

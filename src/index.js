@@ -63,6 +63,8 @@ export default {
     const h = new Headers(res.headers);
     for (const [k, v] of Object.entries(SEC)) h.set(k, v);
     if (STATIC_ICON.test(u.pathname)) h.set('cache-control', 'public, max-age=604800');
+    // planner app files: always check for a newer version, so your edits show up straight away
+    if (u.pathname.startsWith('/app/')) h.set('cache-control', 'no-cache');
     return new Response(res.body, {status: res.status, statusText: res.statusText, headers: h});
   }
 };

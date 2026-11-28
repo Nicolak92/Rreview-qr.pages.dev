@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const cfg = JSON.parse(read('tools.json'));
 const S = cfg.site;
 // A tool whose file is missing is shown as coming soon, so a missing upload never breaks the build.
-for (const t of cfg.tools) if (t.status === 'live' && !fs.existsSync(path.join(root, `tools/${t.slug}.html`))) { console.warn(`WARNING: tools/${t.slug}.html is missing. Showing "${t.name}" as coming soon.`); t.status = 'soon'; }
+for (const t of cfg.tools) if (t.status === 'live' && !t.app && !fs.existsSync(path.join(root, `tools/${t.slug}.html`))) { console.warn(`WARNING: tools/${t.slug}.html is missing. Showing "${t.name}" as coming soon.`); t.status = 'soon'; }
 const OUT = path.join(root, 'public');
 const today = new Date().toISOString().slice(0, 10);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -129,7 +129,7 @@ function parseTool(slug) {
   };
   return {css: get('CSS', 'MARKUP'), markup: get('MARKUP', 'GUIDE'), guide: get('GUIDE', 'FAQ'), faq: get('FAQ', 'TAIL'), tail: get('TAIL')};
 }
-for (const t of live) {
+for (const t of live.filter(t => !t.app)) {
   const p = parseTool(t.slug), c = byCat[t.category], seo = t.seo || {};
   const faqs = [...p.faq.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map(m => [strip(m[1]), strip(m[2])]);
   const schema = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -188,6 +188,6 @@ llms.push('', '## Optional', '', `- [Sitemap](${S.url}/sitemap.xml): every page 
 write('llms.txt', llms.join('\n'));
 const plain = h => h.replace(/<\/(h2|li|p)>/g, '$&\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
 const full = [`# ${S.name}: full tool descriptions`, '', `> ${S.tagline}`, ''];
-for (const t of liveNow) { const p = parseTool(t.slug); full.push(`## ${t.name}`, `URL: ${S.url}/${t.slug}`, `Category: ${byCat[t.category].name}`, `Summary: ${t.description}`, '', plain(p.guide), '', 'FAQ:'); for (const m of p.faq.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)) full.push(`Q: ${strip(m[1])}`, `A: ${strip(m[2])}`); full.push(''); }
+for (const t of liveNow.filter(t => !t.app)) { const p = parseTool(t.slug); full.push(`## ${t.name}`, `URL: ${S.url}/${t.slug}`, `Category: ${byCat[t.category].name}`, `Summary: ${t.description}`, '', plain(p.guide), '', 'FAQ:'); for (const m of p.faq.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)) full.push(`Q: ${strip(m[1])}`, `A: ${strip(m[2])}`); full.push(''); }
 write('llms-full.txt', full.join('\n'));
 console.log(`Built ${sitemap.length} pages (${live.length} live tools, ${cfg.tools.length - live.length} coming soon).`);

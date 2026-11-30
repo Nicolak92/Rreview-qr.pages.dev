@@ -1,1 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review Sign Maker Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* Review Sign Maker demo: a 20-second silent loop that copies the real tool page.
+   Everything on screen is calculated from the time in render(t), so it loops perfectly. */
+:root{--ink:#0b1b3a;--mute:rgba(11,27,58,.62);--bg:#eaf2ff;--f1:#7fb6ff;--f2:#6fe0d2;--f3:#b9a2ff;--f4:#ffc9a8;--glass:rgba(255,255,255,.5);--edge:rgba(255,255,255,.85);--field:rgba(255,255,255,.72)}
+@media (prefers-color-scheme:dark){:root{--ink:#eef4ff;--mute:rgba(238,244,255,.66);--bg:#070d1f;--f1:#1d4fd8;--f2:#0f766e;--f3:#5b36c9;--f4:#9a4a2a;--glass:rgba(255,255,255,.1);--edge:rgba(255,255,255,.28);--field:rgba(255,255,255,.1)}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);overflow:hidden;height:100%}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink)}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.wall{position:absolute;inset:0;overflow:hidden}
+.wall i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.85}
+.wall i:nth-child(1){width:760px;height:760px;left:-220px;top:-300px;background:var(--f1)}
+.wall i:nth-child(2){width:620px;height:620px;right:-180px;top:40px;background:var(--f3)}
+.wall i:nth-child(3){width:560px;height:560px;left:120px;bottom:-320px;background:var(--f2)}
+.wall i:nth-child(4){width:480px;height:480px;right:60px;bottom:-260px;background:var(--f4)}
+.abs{position:absolute}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--edge);box-shadow:0 14px 44px rgba(30,70,160,.16),inset 0 1px 0 var(--edge)}
+/* captions */
+.cap{position:absolute;left:0;right:0;top:34px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:28px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.cap b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#4cb3ff,#0a6cff);color:#fff;font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.grad{background:linear-gradient(100deg,#0a84ff,#5e5ce6 60%,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* left form card (copies the real page) */
+#form{left:150px;top:112px;width:500px;height:540px;border-radius:26px;overflow:hidden}
+#col{position:absolute;left:24px;right:24px;top:24px}
+.fl{position:absolute;left:0;font-size:15px;font-weight:600}
+.fi{position:absolute;left:0;height:54px;border-radius:14px;background:var(--field);border:2px solid rgba(11,27,58,.1);display:flex;align-items:center;padding:0 16px;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.ph{color:var(--mute)}
+.caret{display:inline-block;width:2px;height:22px;background:#0a84ff;margin-left:2px}
+#load{position:absolute;left:342px;top:34px;width:110px;height:54px;border-radius:12px;background:linear-gradient(145deg,#07142e,#0b4fd8);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;box-shadow:0 0 0 2px #0b4fd8,0 6px 16px rgba(11,79,216,.4)}
+#note{position:absolute;left:0;top:100px;width:452px;height:44px;border-radius:12px;display:flex;align-items:center;padding:0 14px;font-size:14px}
+.dg{position:absolute;width:140px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:13.5px;font-weight:700;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.dg.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #0a84ff}
+.size{position:absolute;height:44px;border-radius:12px;display:grid;place-items:center;padding:0 16px;font-size:14px;font-weight:600;background:var(--field);border:2px solid rgba(11,27,58,.1)}
+.size.on{background:#0b5cff;color:#fff;border-color:#0b5cff}
+.chk{position:absolute;left:0;font-size:15px;display:flex;align-items:center;gap:10px}
+.chk i{width:18px;height:18px;border-radius:4px;background:#0b5cff;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+#choose{position:absolute;left:0;top:824px;display:flex;align-items:center;gap:10px;font-size:14px}
+#choose span:first-child{padding:5px 10px;border:1px solid #888;border-radius:4px;background:#efefef;color:#111;font-family:Arial,sans-serif;font-size:13px}
+/* right preview card */
+#prev{left:690px;top:112px;width:340px;height:540px;border-radius:26px}
+#dl{left:722px;top:556px;width:196px;height:54px;border-radius:14px;background:#12c27e;color:#fff;font-weight:700;font-size:17px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(18,194,126,.35)}
+#pnote{left:705px;top:618px;width:310px;text-align:center;font-size:12.5px;color:var(--mute);line-height:1.4}
+/* the sign (same style as the real one) */
+#sign{width:276px;height:388px;margin:-194px 0 0 -138px;border-radius:14px;overflow:hidden;color:#fff;text-align:center;box-shadow:0 18px 44px rgba(11,27,58,.25)}
+#sbg{position:absolute;inset:0}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.3px,transparent 1.6px);background-size:14px 14px}
+#sin{position:absolute;left:0;right:0;top:0;bottom:0}
+#slogo{position:absolute;left:50%;top:14px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+#sname{position:absolute;left:0;right:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+#shead{position:absolute;left:14px;right:14px;font-size:27px;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+#sstars{position:absolute;left:0;right:0;font-size:15px;letter-spacing:4px}
+#qbox{position:absolute;left:50%;width:124px;height:124px;margin-left:-62px;background:#fff;border-radius:10px;padding:7px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#qbox svg{width:100%;height:100%;display:block}
+#ssmall{position:absolute;left:0;right:0;font-size:11px;opacity:.92}
+#sfoot{position:absolute;left:0;right:0;bottom:10px;font-size:8px;opacity:.75}
+/* phone */
+#phone{width:232px;height:466px;border-radius:40px;background:#0b1124;box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2a3352}
+.screen{position:absolute;left:11px;top:11px;right:11px;bottom:11px;border-radius:30px;overflow:hidden}
+.cam{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#3a2b33,#120d16)}
+.cnr{position:absolute;width:32px;height:32px;border:4px solid #fff}
+.scan{position:absolute;left:28px;right:28px;height:4px;border-radius:4px;background:#30d158;box-shadow:0 0 14px #30d158}
+.rev{position:absolute;inset:0;background:#fff;color:#202124;padding:28px 16px;text-align:center}
+.rev h4{margin:10px 0 2px;font-size:18px}
+.rev p{margin:0;font-size:12px;color:#5f6368}
+.rstars{display:flex;justify-content:center;gap:3px;margin:20px 0 16px}
+.rstars span{font-size:30px;line-height:1;display:inline-block}
+.ln{height:10px;border-radius:5px;background:#e8eaed;margin:9px 6px}
+.post{margin:18px auto 0;width:86px;height:36px;border-radius:18px;background:#1a73e8;color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+/* cursor and messages */
+#cur{width:34px;height:34px;margin:-4px 0 0 -6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));z-index:50}
+#ring{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #0a84ff;z-index:49}
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}
+.ctrl{display:flex;justify-content:center;gap:10px;margin:14px auto 0;max-width:1280px}
+.ctrl button{font:600 14px Poppins,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid rgba(11,27,58,.2);background:rgba(255,255,255,.7);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="frame" id="frame" role="img" aria-label="Demo of the free Review Sign Maker: paste your Google Maps link and press Load, add your business name, pick a design and logo, download the sign, and customers scan it to leave a 5-star review.">
+<div id="stage">
+  <div class="wall"><i></i><i></i><i></i><i></i></div>
 
+  <div class="cap" id="c1"><b>1</b>Paste your Google Maps link and press Load</div>
+  <div class="cap" id="c2"><b>2</b>Add your name, design and logo</div>
+  <div class="cap" id="c3"><b>3</b>Download your sign and print it</div>
+  <div class="cap" id="c4"><b>4</b>Customers scan it and leave a review</div>
+  <div class="cap" id="c5"><span>Free, no sign-up at <span class="grad">toolzweb.com</span></span></div>
+
+  <!-- left: the form, like the real page -->
+  <div id="form" class="abs glass">
+    <div id="col">
+      <div class="fl" style="top:0">1. Your Google Maps link or review link</div>
+      <div class="fi" style="top:34px;width:330px"><span id="url"></span><span class="caret" id="caret"></span></div>
+      <div id="load">Load</div>
+      <div id="note"></div>
+      <div class="fl" style="top:164px">2. Business name (optional)</div>
+      <div class="fi" style="top:198px;width:452px"><span id="nm"></span><span class="caret" id="caret2"></span></div>
+      <div class="fl" style="top:272px">Message style</div>
+      <div class="fi" style="top:306px;width:452px;justify-content:space-between">Enjoyed your visit? <span>▾</span></div>
+      <div class="fl" style="top:380px">3. Design</div>
+      <div id="grid"></div>
+      <div class="fl" style="top:672px">4. Size</div>
+      <div class="size on" style="left:0;top:706px">A4 poster</div>
+      <div class="size" style="left:118px;top:706px">Counter card 6x4in</div>
+      <div class="size" style="left:0;top:758px;opacity:0">.</div>
+      <div class="fl" style="top:790px">5. Your logo (optional)</div>
+      <div id="choose"><span>Choose File</span><span id="fname">No file chosen</span></div>
+      <div class="chk" style="top:872px"><i>✓</i>White badge behind logo</div>
+      <div class="chk" style="top:906px"><i>✓</i>Show 5 stars</div>
+      <div class="chk" style="top:940px"><i>✓</i>Show toolzweb.com at the bottom</div>
+    </div>
+  </div>
+
+  <!-- right: the preview card -->
+  <div id="prev" class="abs glass"></div>
+  <div id="dl" class="abs">Download PNG</div>
+  <div id="pnote" class="abs">Add your link to unlock the download. The preview uses a sample code until then.</div>
+
+  <!-- the sign -->
+  <div id="sign" class="abs">
+    <div id="sbg"></div><div id="dots"></div>
+    <div id="sin">
+      <div id="slogo">☕</div>
+      <div id="sname"></div>
+      <div id="shead">Enjoyed your visit?</div>
+      <div id="sstars">★★★★★</div>
+      <div id="qbox"><svg id="qr"></svg></div>
+      <div id="ssmall">Scan to leave us a Google review.</div>
+      <div id="sfoot">toolzweb.com</div>
+    </div>
+  </div>
+
+  <!-- phone -->
+  <div id="phone" class="abs">
+    <div class="screen">
+      <div class="cam" id="cam">
+        <svg class="abs" id="camqr" style="left:50%;top:44%;width:112px;height:112px;margin:-56px 0 0 -56px;opacity:.85"></svg>
+        <div class="cnr" style="left:34px;top:112px;border-right:0;border-bottom:0;border-radius:10px 0 0 0"></div>
+        <div class="cnr" style="right:34px;top:112px;border-left:0;border-bottom:0;border-radius:0 10px 0 0"></div>
+        <div class="cnr" style="left:34px;top:246px;border-right:0;border-top:0;border-radius:0 0 0 10px"></div>
+        <div class="cnr" style="right:34px;top:246px;border-left:0;border-top:0;border-radius:0 0 10px 0"></div>
+        <div class="scan" id="scan"></div>
+        <div class="abs" style="left:0;right:0;bottom:44px;text-align:center;color:#fff;font-size:12.5px;font-weight:600;opacity:.85">Point at the QR code</div>
+      </div>
+      <div class="rev" id="rev">
+        <div style="font-size:14px;font-weight:600;color:#5f6368"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc04">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span> reviews</div>
+        <h4>Bella Café</h4><p>Rate your visit</p>
+        <div class="rstars" id="rstars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:84%"></div>
+        <div class="post" id="post">Post</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast glass" id="toast">✓ Your sign is saved as a PNG</div>
+  <div id="ring" class="abs"></div>
+  <svg id="cur" class="abs" viewBox="0 0 24 24"><path d="M4 2.5 19.5 12l-7 1.6L9.2 20.5z" fill="#fff" stroke="#0b1b3a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div>
+</div>
+
+<script>
+(function(){
+var D=20; // loop length in seconds
+var $=function(i){return document.getElementById(i)};
+
+// ---------- design buttons and sign colours (same names as the real tool) ----------
+var DES=[['Classic Blue','linear-gradient(145deg,#07142e,#0b4fd8)','#fff'],['Sunset','linear-gradient(145deg,#ff5a3d,#e0306b)','#fff'],['Fresh Green','linear-gradient(145deg,#0f7a3f,#22a65a)','#fff'],
+ ['Clean White','#ffffff','#0b1b3a'],['Midnight Gold','linear-gradient(145deg,#0b0b10,#2a2a33)','#fff'],['Coral Pop','linear-gradient(160deg,#ff6b6b,#ffa46b)','#fff'],
+ ['Purple Wave','linear-gradient(145deg,#5b2bd6,#9b4dff)','#fff'],['Cafe Cream','#f3e6d3','#5a3d1e'],['Ocean Teal','linear-gradient(145deg,#06404f,#0f9d8f)','#fff'],['Custom','linear-gradient(110deg,#ff5f6d,#ffc371,#7be495,#5ac8fa,#a66cff)','#fff']];
+$('grid').innerHTML=DES.map(function(d,i){return '<div class="dg" id="dg'+i+'" style="left:'+(i%3)*156+'px;top:'+(414+Math.floor(i/3)*60)+'px;background:'+d[1]+';color:'+d[2]+(d[0]==='Clean White'||d[0]==='Cafe Cream'?';border:2px solid rgba(11,27,58,.12)':'')+'">'+d[0]+'</div>'}).join('');
+
+// ---------- QR patterns: a sample one, then "your" code after Load ----------
+function qr(seed){var n=25,s='';function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+ function fin(x,y){return '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#0b1b3a"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#0b1b3a"/>'}
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){var f=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!f&&rnd()>.52)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#0b1b3a"/>'}
+ return '<rect x="0" y="0" width="25" height="25" fill="#fff"/>'+s+fin(0,0)+fin(18,0)+fin(0,18)}
+var Q0=qr(3),Q1=qr(11);$('qr').setAttribute('viewBox','0 0 25 25');$('camqr').setAttribute('viewBox','-1 -1 27 27');$('camqr').innerHTML='<rect x="-1" y="-1" width="27" height="27" fill="#fff"/>'+Q1;
+
+// ---------- timing helpers ----------
+var E={io:function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out:function(x){return 1-Math.pow(1-x,3)},
+ spring:function(x){var c=1.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};
+function lerp(a,b,k){if(typeof a==='number')return a+(b-a)*k;return a.map(function(v,i){return v+(b[i]-v)*k})}
+function tr(t,keys){if(t<=keys[0][0])return keys[0][1];for(var i=1;i<keys.length;i++){var k=keys[i];if(t<=k[0]){var p=keys[i-1],x=(t-p[0])/(k[0]-p[0]);return lerp(p[1],k[1],(E[k[2]]||E.io)(x))}}return keys[keys.length-1][1]}
+function win(t,a,b,d){d=d||.35;if(t<a||t>b)return 0;return Math.min(1,(t-a)/d,(b-t)/d)}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function show(el,o,blur){el.style.opacity=o;el.style.filter=o<1&&blur?'blur('+((1-o)*8).toFixed(1)+'px)':'none';el.style.visibility=o<=0.001?'hidden':'visible'}
+function type(t,a,b,txt){return txt.slice(0,Math.floor(clamp((t-a)/(b-a),0,1)*txt.length))}
+var URL='https://maps.app.goo.gl/Bk7rW9',NAME='Bella Café';
+var lastQ=null;
+
+// ---------- one frame ----------
+function render(t){
+ t=((t%D)+D)%D;
+ var reset=t>19.1; // everything goes back to the start while the page fades back in
+ show($('c1'),Math.max(win(t,-1,4.2),win(t,19.45,21)),true);
+ show($('c2'),win(t,4.2,9.6),true);show($('c3'),win(t,9.6,12.0),true);show($('c4'),win(t,12.0,17.2),true);show($('c5'),win(t,17.2,19.45),true);
+
+ // page (form + preview card) fades out for the phone scene, and back in at the end
+ var pg=Math.max(win(t,-1,12.25,.3),win(t,19.25,21,.45));
+ ['form','prev','dl','pnote'].forEach(function(id){show($(id),pg,false)});
+ $('form').style.transform='translateX('+(-40*(1-pg))+'px)';
+
+ // 1. link + Load
+ $('url').innerHTML=reset||t<0.95?'<span class="ph">https://maps.app.goo.gl/...</span>':type(t,0.95,2.4,URL);
+ $('caret').style.opacity=(t>0.85&&t<2.8&&Math.floor(t*2.5)%2===0)?1:0;
+ var loaded=t>=2.95&&!reset;
+ var nt=$('note');nt.textContent=loaded?'✓ Link loaded. Your QR code is ready.':'Add your Google Maps link and press Load first.';
+ nt.style.background=loaded?'rgba(18,194,126,.15)':'rgba(255,120,110,.16)';nt.style.color=loaded?'#0b7a4b':'#b4231a';
+ var pl=Math.max(0,1-Math.abs(t-2.95)/.12);$('load').style.transform='scale('+(1-.07*pl)+')';
+ var q=loaded?Q1:Q0;if(q!==lastQ){$('qr').innerHTML=q;lastQ=q}
+ $('qbox').style.transform='scale('+(loaded&&t<3.5?1+0.08*Math.sin(clamp((t-2.95)/0.5,0,1)*Math.PI):1)+')';
+ $('pnote').textContent=loaded?'Your sign is ready. Download it and print.':'Add your link to unlock the download. The preview uses a sample code until then.';
+
+ // 2. name, design, logo (the form scrolls like the real page)
+ var nm=reset?'':type(t,4.55,5.45,NAME);
+ $('nm').innerHTML=nm||'<span class="ph">Maria\'s Cafe</span>';$('caret2').style.opacity=(t>4.4&&t<5.8&&Math.floor(t*2.5)%2===0)?1:0;
+ $('col').style.transform='translateY('+(-tr(t,[[0,0],[5.55,0],[6.15,334],[7.55,334],[8.1,590],[12.3,590],[12.6,0],[20,0]]))+'px)';
+ var di=reset||t<6.6?0:t<7.3?1:5;
+ for(var i=0;i<DES.length;i++)$('dg'+i).classList.toggle('on',i===di);
+ $('sbg').style.background=DES[di][1];
+ var hasLogo=t>8.65&&!reset;$('fname').textContent=t>8.5&&!reset?'logo.png':'No file chosen';
+
+ // the sign: in the preview card, then moves left for the scan
+ var lk=hasLogo?E.spring(clamp((t-8.65)/0.4,0,1)):0,nk=nm?1:0;
+ $('slogo').style.transform='scale('+lk+')';$('slogo').style.opacity=lk>0?1:0;
+ var top=20+lk*50;$('sname').textContent=nm;$('sname').style.top=top+'px';top+=nk*22;
+ $('shead').style.top=top+'px';$('sstars').style.top=(top+66)+'px';$('qbox').style.top=(top+92)+'px';$('ssmall').style.top=(top+226)+'px';
+ var sp=tr(t,[[0,[860,330,1]],[12.0,[860,330,1]],[12.75,[470,385,1.12],'spring'],[19.1,[470,385,1.12]],[19.11,[860,330,1]],[20,[860,330,1]]]);
+ var sg=$('sign');sg.style.left=sp[0]+'px';sg.style.top=sp[1]+'px';sg.style.transform='scale('+sp[2]+')';
+ show(sg,Math.max(win(t,-1,18.95,.3),win(t,19.25,21,.45)),false);
+
+ // 3. download
+ var pd=Math.max(0,1-Math.abs(t-10.05)/.12);$('dl').style.transform='scale('+(1-.07*pd)+')';
+ var saved=t>10.15&&t<12.4;$('dl').textContent=saved?'✓ Saved':'Download PNG';
+ show($('toast'),win(t,10.3,11.85,.25),false);
+
+ // 4. phone scan
+ var ph=tr(t,[[0,[790,800]],[12.35,[790,800]],[13.0,[800,150],'spring'],[18.55,[800,150]],[19.05,[800,800],'io'],[20,[790,800]]]);
+ var rot=tr(t,[[0,0],[13.1,0],[13.5,-6,'out'],[15.3,-6],[15.8,0,'out'],[20,0]]),dx=tr(t,[[0,0],[13.1,0],[13.5,-34,'out'],[15.3,-34],[15.8,0,'out'],[20,0]]);
+ var pe=$('phone');pe.style.left=(ph[0]+dx)+'px';pe.style.top=ph[1]+'px';pe.style.transform='rotate('+rot+'deg)';
+ var sc=clamp((t-13.7)/0.85,0,1);$('scan').style.top=(112+sc*166)+'px';$('scan').style.opacity=(t>13.65&&t<14.6)?1:0;
+ $('cam').style.filter='brightness('+(1+win(t,14.55,14.85,.15)*1.2)+')';
+ show($('rev'),clamp((t-14.75)/0.35,0,1),false);
+ var st=$('rstars').children;for(var s=0;s<5;s++){var k=clamp((t-(15.3+s*0.28))/0.2,0,1);st[s].style.color=k>0?'#fbbc04':'#dadce0';st[s].style.transform='scale('+(k>0&&k<1?1+0.35*Math.sin(k*Math.PI):1)+')'}
+ var pp=Math.max(0,1-Math.abs(t-17.0)/.15);$('post').style.transform='scale('+(1-.08*pp)+')';
+
+ // cursor path (form positions match the scroll above)
+ var cp=tr(t,[[0,[1080,650]],[0.75,[330,201],'io'],[2.55,[330,201]],[2.85,[562,201],'io'],[3.3,[562,201]],[4.3,[330,365],'io'],[5.6,[330,365]],[5.9,[560,430],'io'],[6.4,[394,239],'io'],[6.75,[394,239]],[7.15,[544,299],'io'],[7.5,[544,299]],[7.75,[560,420],'io'],[8.3,[214,387],'io'],[8.7,[214,387]],[9.75,[820,583],'io'],[10.5,[820,583]],[11.3,[1080,650],'io'],[20,[1080,650]]]);
+ var clicks=[0.82,2.95,4.4,6.6,7.3,8.48,10.05],pr=0;clicks.forEach(function(c){pr=Math.max(pr,1-Math.abs(t-c)/.12)});
+ var cu=$('cur');cu.style.left=cp[0]+'px';cu.style.top=cp[1]+'px';cu.style.transform='scale('+(1-.14*pr)+')';
+ var rg=0,rk=0;clicks.forEach(function(c){var x=(t-c)/0.45;if(x>=0&&x<1){rg=1-x;rk=x}});
+ var ring=$('ring');ring.style.left=cp[0]+'px';ring.style.top=cp[1]+'px';ring.style.opacity=rg*.8;ring.style.transform='scale('+(0.4+rk*0.9)+')';
+}
+
+// ---------- play (or freeze with ?t=12.5 for screenshots) ----------
+var stage=$('stage'),frame=$('frame');
+function fit(){stage.style.transform='scale('+(frame.clientWidth/1280)+')'}
+window.addEventListener('resize',fit);fit();
+window.seek=render;
+var q=new URLSearchParams(location.search).get('t'),paused=q!==null,start=performance.now(),off=q!==null?parseFloat(q):0;
+if(q===null&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;off=10.5}
+// only play while the demo is on screen and the tab is open (saves battery)
+var seen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)start=performance.now()-off*1000}).observe(frame);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)start=performance.now()-off*1000});
+render(off);
+(function loop(now){if(!paused&&seen&&!document.hidden){off=((now-start)/1000)%D;render(off)}requestAnimationFrame(loop)})(performance.now());
+})();
+</script>
+</body>
+</html>

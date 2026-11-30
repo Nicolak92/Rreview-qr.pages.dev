@@ -150,3 +150,4 @@ a.tc:active{transform:scale(.98)}
 .accs { margin-bottom: 28px; }
 @media (prefers-reduced-motion:reduce){.wall i{animation:none}.tc,.search,.chev{transition:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top,.card,.tc,.acc,.search,.sitefoot,.mmp{background:var(--glass2)}}
+.top { padding-right: 20px; }

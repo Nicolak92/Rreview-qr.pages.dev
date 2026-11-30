@@ -92,6 +92,8 @@ const hero = (pill, h1, lead, wide) => `<header class="hero"><span class="pill">
 // Each category gets its own tile colour (c1..c5, set in site-extra.css), in the order of tools.json
 const catNo = id => cfg.categories.findIndex(c => c.id === id) % 5 + 1;
 const tile = (icon, n) => `<span class="ti c${n}" aria-hidden="true">${esc(icon || '•')}</span>`;
+// Demo videos: put the file in the demos/ folder and add "demo": "file-name" (without .html) to the tool in tools.json
+const demoBox = (t, heading) => !t.demo ? '' : `<section class="card" style="width:min(1040px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);padding:18px">${heading ? `<h2 style="margin:0 0 4px">${heading}</h2>` : ''}<div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin-top:${heading ? '12px' : '0'}"><iframe src="/demos/${esc(t.demo)}" title="${esc(t.name)}: how it works" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></section>`;
 const card = t => t.status === 'live'
   ? `<a class="tc" href="/${t.slug}">${tile(t.icon, catNo(t.category))}<span class="tt"><span class="tn">${esc(t.name)}</span><span class="td">${esc(t.description)}</span></span></a>`
   : `<div class="tc off">${tile(t.icon, catNo(t.category))}<span class="tt"><span class="tn">${esc(t.name)} <em>Coming soon</em></span><span class="td">${esc(t.description)}</span></span></div>`;
@@ -113,6 +115,7 @@ const sitemap = [];
     + nav() + hero('Free · No sign-up', 'Free online tools for <span class="grad">business, design and creators</span>', `${liveCount} simple tools that run in your browser. Open one, use it, done.`, true)
     + `<label class="search" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Search tools</span><input id="q" type="search" placeholder="Search tools, like QR, palette, profit" autocomplete="off"><span class="count" id="count">${liveCount} tools</span></label>
 <div class="accs">${sections}</div>
+${live.filter(t => t.demo).map(t => demoBox(t, `See it in action: ${esc(t.name)}`).replace('</section>', `<p style="margin:14px 0 2px;text-align:center"><a class="more" href="/${t.slug}" style="font-weight:700;color:var(--acc);text-decoration:none">Try the ${esc(t.name)} free &rarr;</a></p></section>`)).join('\n')}
 <p class="sm empty" id="none" style="display:none">No tool matches that search. Try "QR" or "color".</p>
 </main>\n${footer()}
 <script>(function(){var q=document.getElementById('q'),cnt=document.getElementById('count'),all=${liveCount};q.addEventListener('input',function(){var v=q.value.toLowerCase().trim(),n=0;document.querySelectorAll('.acc').forEach(function(s){var k=0;s.querySelectorAll('.tc').forEach(function(c){var m=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=m?'':'none';if(m&&!c.classList.contains('off')){k++;n++}});s.style.display=v&&!k?'none':'';s.open=!!(v&&k)});cnt.textContent=(v?n:all)+((v?n:all)===1?' tool':' tools');document.getElementById('none').style.display=v&&!n?'block':'none'})})();</script>\n` + tail);
@@ -160,7 +163,7 @@ for (const t of live.filter(t => !t.app)) {
   const related = `<section class="card"><h2 class="fh">More free tools</h2>${rel.length ? `<div class="tg">${rel.map(card).join('')}</div>` : ''}<p class="sm" style="margin:12px 0 0"><a href="/${c.id}">See all ${esc(c.name)} tools</a> &middot; <a href="/">All ${esc(S.name)} tools</a></p></section>`;
   write(`${t.slug}.html`, head({title: seo.title || t.name, desc: seo.description || t.description, p: '/' + t.slug, extra})
     + nav() + hero(`<a href="/${c.id}" style="color:inherit;text-decoration:none">${esc(c.name)}</a>`, seo.h1 || esc(t.name), seo.lead || esc(t.description), false)
-    + `\n${p.markup}\n${aff}\n${kit}\n${guide}\n${faq}\n${related}\n</main>\n${footer()}\n${p.tail}\n` + tail);
+    + `\n${demoBox(t, '')}\n${p.markup}\n${aff}\n${kit}\n${guide}\n${faq}\n${related}\n</main>\n${footer()}\n${p.tail}\n` + tail);
   sitemap.push('/' + t.slug);
 }
 
@@ -181,6 +184,7 @@ if (hasBlog) {
   for (const f of fs.readdirSync(path.join(root, 'blog'))) if (f.endsWith('.html') && f !== 'index.html') sitemap.push('/blog/' + f.slice(0, -5));
 }
 if (fs.existsSync(PINS_TMP)) { fs.cpSync(PINS_TMP, path.join(OUT, 'pins'), {recursive: true}); fs.rmSync(PINS_TMP, {recursive: true, force: true}); }
+if (fs.existsSync(path.join(root, 'demos'))) fs.cpSync(path.join(root, 'demos'), path.join(OUT, 'demos'), {recursive: true});
 if (fs.existsSync(path.join(root, 'planner-app'))) fs.cpSync(path.join(root, 'planner-app'), path.join(OUT, 'app'), {recursive: true});
 sitemap.push('/planner');
 // ---- 404, sitemap, robots

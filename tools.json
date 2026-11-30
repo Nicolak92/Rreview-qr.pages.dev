@@ -109,7 +109,8 @@
         "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://kittl.pxf.io/c/4039156/1388521/16402\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/16402-1388521\" alt=\"Kittl: design logos, labels and graphics online\" width=\"1440\" height=\"1440\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/1388521/16402\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
       },
       "related": [],
-      "icon": "🪧"
+      "icon": "🪧",
+      "demo": "sign-maker-demo"
     },
     {
       "slug": "google-review-link-generator",

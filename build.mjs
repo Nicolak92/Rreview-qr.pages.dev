@@ -69,43 +69,53 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="stylesheet" href="/assets/site.css">
 ${extra}
 </head>
-<body>`;
+<body>
+<div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
 
 const nav = () => `<nav class="top" aria-label="Main">
   <a class="brand" href="/"><img src="${esc(S.logo)}" alt="" width="32" height="32"><span>${esc(S.name)}</span></a>
   <div class="links">
-    <details class="mm"><summary>All tools</summary><div class="mmp">${cfg.categories.map(c => `<div><h3><a href="/${c.id}">${esc(c.name)}</a></h3><ul>${cfg.tools.filter(t => t.category === c.id).map(t => t.status === 'live' ? `<li><a href="/${t.slug}">${esc(t.name)}</a></li>` : `<li class="soon">${esc(t.name)} <small>soon</small></li>`).join('')}</ul></div>`).join('')}</div></details>
+    <details class="mm"><summary>All tools</summary><div class="mmp">${cfg.categories.map(c => `<div><h3><a href="/${c.id}">${esc(c.name)}</a></h3><ul>${cfg.tools.filter(t => t.category === c.id).map(t => t.status === 'live' ? `<li><a href="/${t.slug}"><span class="mi" aria-hidden="true">${esc(t.icon || '')}</span>${esc(t.name)}</a></li>` : `<li class="soon"><span class="mi" aria-hidden="true">${esc(t.icon || '')}</span>${esc(t.name)} <small>soon</small></li>`).join('')}</ul></div>`).join('')}</div></details>
     <a href="/blog/">Blog</a>
   </div>
 </nav>`;
 
 const footer = () => `<footer class="sitefoot">
   <div class="fr">${cfg.categories.map(c => `<a href="/${c.id}">${esc(c.name)}</a>`).join('')}</div>
-  <div class="fr">${cfg.pages.map(p => `<a href="/${p.slug}">${esc(p.title)}</a>`).join('')}<a href="/blog/">Blog</a><a href="${esc(S.blogUrl)}" rel="noopener">${esc(S.blogName)}</a></div>
+  <div class="fr">${cfg.pages.map(p => `<a href="/${p.slug}">${esc(p.title)}</a>`).join('')}<a href="/blog/">Blog</a><a href="${esc(S.blogUrl)}" rel="noopener">${esc(S.blogName)}</a>${S.pinterest ? `<a href="${esc(S.pinterest)}" rel="me noopener" target="_blank">Pinterest</a>` : ''}</div>
   <p>&copy; ${new Date().getFullYear()} ${esc(S.name)}. Not affiliated with Google or any other brand named on this site. Brand names belong to their owners.</p>
 </footer>`;
 
 const analytics = S.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${esc(S.analyticsToken)}"}'></script>` : '';
 const tail = '<script src="/assets/site.js" defer></script>' + analytics + '\n</body>\n</html>\n';
 const hero = (pill, h1, lead, wide) => `<header class="hero"><span class="pill">${pill}</span><h1>${h1}</h1><p>${lead}</p></header>\n<main class="wrap${wide ? ' wide' : ''}">`;
+// Each category gets its own tile colour (c1..c5, set in site-extra.css), in the order of tools.json
+const catNo = id => cfg.categories.findIndex(c => c.id === id) % 5 + 1;
+const tile = (icon, n) => `<span class="ti c${n}" aria-hidden="true">${esc(icon || '•')}</span>`;
 const card = t => t.status === 'live'
-  ? `<a class="tc" href="/${t.slug}"><span class="tn">${esc(t.name)}</span><span class="td">${esc(t.description)}</span></a>`
-  : `<div class="tc off"><span class="tn">${esc(t.name)} <em>Coming soon</em></span><span class="td">${esc(t.description)}</span></div>`;
+  ? `<a class="tc" href="/${t.slug}">${tile(t.icon, catNo(t.category))}<span class="tt"><span class="tn">${esc(t.name)}</span><span class="td">${esc(t.description)}</span></span></a>`
+  : `<div class="tc off">${tile(t.icon, catNo(t.category))}<span class="tt"><span class="tn">${esc(t.name)} <em>Coming soon</em></span><span class="td">${esc(t.description)}</span></span></div>`;
 
-const ORG = {'@context': 'https://schema.org', '@type': 'Organization', name: S.name, url: S.url + '/', logo: S.url + '/icon-512.png', sameAs: [S.blogUrl]};
+const ORG = {'@context': 'https://schema.org', '@type': 'Organization', name: S.name, url: S.url + '/', logo: S.url + '/icon-512.png', sameAs: [S.blogUrl, ...(S.pinterest ? [S.pinterest] : [])]};
 const APPCAT = {'local-business-reviews': 'BusinessApplication', 'design-branding': 'DesignApplication', 'sellers-supply-chain': 'BusinessApplication', 'content-creators': 'MultimediaApplication', 'marketing-freelancers': 'BusinessApplication'};
 const crumbLd = items => ({'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({'@type': 'ListItem', position: i + 1, name: x[0], item: S.url + x[1]}))});
 const sitemap = [];
 
-// ---- home
+// ---- home: five categories that open and close (all closed at first)
 {
-  const sections = cfg.categories.map(c => `<section class="card cat"><div class="sec"><h2><a href="/${c.id}">${esc(c.name)}</a></h2><a class="more" href="/${c.id}">View category</a></div><p>${esc(c.description)}</p><div class="tg">${cfg.tools.filter(t => t.category === c.id).map(card).join('')}</div></section>`).join('\n');
+  const liveCount = live.length;
+  const chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const sections = cfg.categories.map(c => { const list = cfg.tools.filter(t => t.category === c.id), n = list.filter(t => t.status === 'live').length;
+    return `<details class="acc" id="${c.id}"><summary>${tile(c.icon, catNo(c.id))}<span class="at"><span class="an">${esc(c.name)}</span><span class="ad">${esc(c.description)}</span></span><span class="ac">${n} tool${n === 1 ? '' : 's'}</span>${chev}</summary><div class="tg">${list.map(card).join('')}</div><p class="ap"><a class="more" href="/${c.id}">Open the ${esc(c.name)} page</a></p></details>`; }).join('\n');
   const title = `${S.name}: Free Online Tools for Business, Design and Creators`;
   const desc = 'Free online tools that run in your browser: review QR codes, color palettes, seller calculators, creator and marketing tools. No sign-up.';
   write('index.html', head({title, desc, p: '/', extra: ld(ORG) + '\n' + ld({'@context': 'https://schema.org', '@type': 'WebSite', name: S.name, url: S.url + '/', description: desc, publisher: {'@type': 'Organization', name: S.name}})})
-    + nav() + hero('Free · No sign-up', 'Free online tools for business, design and creators', 'Simple, fast tools that run in your browser. Pick a category or search.', true)
-    + `<section class="card"><label for="q">Search tools</label><input id="q" class="field" type="search" placeholder="Try: QR code, color, calculator..." autocomplete="off" style="width:100%"></section>\n${sections}\n<p class="sm" id="none" style="display:none;text-align:center">No tools match that search.</p>\n</main>\n${footer()}
-<script>(function(){var q=document.getElementById('q');q.addEventListener('input',function(){var v=q.value.toLowerCase().trim(),any=false;document.querySelectorAll('.tc').forEach(function(c){var m=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=m?'':'none'});document.querySelectorAll('.cat').forEach(function(s){var n=[].some.call(s.querySelectorAll('.tc'),function(c){return c.style.display!=='none'});s.style.display=n?'':'none';if(n)any=true});document.getElementById('none').style.display=any?'none':'block'})})();</script>\n` + tail);
+    + nav() + hero('Free · No sign-up', 'Free online tools for <span class="grad">business, design and creators</span>', `${liveCount} simple tools that run in your browser. Open one, use it, done.`, true)
+    + `<label class="search" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Search tools</span><input id="q" type="search" placeholder="Search tools, like QR, palette, profit" autocomplete="off"><span class="count" id="count">${liveCount} tools</span></label>
+<div class="accs">${sections}</div>
+<p class="sm empty" id="none" style="display:none">No tool matches that search. Try "QR" or "color".</p>
+</main>\n${footer()}
+<script>(function(){var q=document.getElementById('q'),cnt=document.getElementById('count'),all=${liveCount};q.addEventListener('input',function(){var v=q.value.toLowerCase().trim(),n=0;document.querySelectorAll('.acc').forEach(function(s){var k=0;s.querySelectorAll('.tc').forEach(function(c){var m=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=m?'':'none';if(m&&!c.classList.contains('off')){k++;n++}});s.style.display=v&&!k?'none':'';s.open=!!(v&&k)});cnt.textContent=(v?n:all)+((v?n:all)===1?' tool':' tools');document.getElementById('none').style.display=v&&!n?'block':'none'})})();</script>\n` + tail);
   sitemap.push('/');
 }
 

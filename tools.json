@@ -9,33 +9,39 @@
     "kitHost": "the-ultimate-guide.kit.com",
     "analyticsToken": "",
     "googleVerification": "",
-    "contactEmail": ""
+    "contactEmail": "",
+    "pinterest": "https://www.pinterest.com/cnknadvertising/"
   },
   "categories": [
     {
       "id": "local-business-reviews",
       "name": "Local Business & Reviews",
-      "description": "Get more Google reviews and print the signs that ask for them."
+      "description": "Get more Google reviews and print the signs that ask for them.",
+      "icon": "⭐"
     },
     {
       "id": "design-branding",
       "name": "Design & Branding",
-      "description": "Colors, favicons and visual helpers for your brand and website."
+      "description": "Colors, favicons and visual helpers for your brand and website.",
+      "icon": "🎨"
     },
     {
       "id": "sellers-supply-chain",
       "name": "Online Sellers & Supply Chain",
-      "description": "Calculators for online sellers, importers and inventory planning."
+      "description": "Calculators for online sellers, importers and inventory planning.",
+      "icon": "📦"
     },
     {
       "id": "content-creators",
       "name": "Content Creators",
-      "description": "Name generators and image tools for podcasters, streamers and social creators."
+      "description": "Name generators and image tools for podcasters, streamers and social creators.",
+      "icon": "🎬"
     },
     {
       "id": "marketing-freelancers",
       "name": "Marketing & Freelancers",
-      "description": "SEO, email and pricing helpers for marketers and freelancers."
+      "description": "SEO, email and pricing helpers for marketers and freelancers.",
+      "icon": "📣"
     }
   ],
   "pages": [
@@ -82,7 +88,8 @@
         "items": [],
         "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://namecheap.pxf.io/c/4039156/3961596/5618\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/5618-3961596\" alt=\"Namecheap: domains and web hosting\" width=\"600\" height=\"500\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://namecheap.pxf.io/i/4039156/3961596/5618\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
       },
-      "related": []
+      "related": [],
+      "icon": "⭐"
     },
     {
       "slug": "review-sign-maker",
@@ -101,7 +108,8 @@
         "items": [],
         "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://kittl.pxf.io/c/4039156/1388521/16402\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/16402-1388521\" alt=\"Kittl: design logos, labels and graphics online\" width=\"1440\" height=\"1440\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/1388521/16402\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
       },
-      "related": []
+      "related": [],
+      "icon": "🪧"
     },
     {
       "slug": "google-review-link-generator",
@@ -123,7 +131,8 @@
       "related": [
         "google-review-qr-code-generator",
         "review-sign-maker"
-      ]
+      ],
+      "icon": "🔗"
     },
     {
       "slug": "wifi-qr-code-sign-maker",
@@ -140,12 +149,13 @@
       },
       "affiliate": {
         "items": [],
-        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://namecheap.pxf.io/c/4039156/3961596/5618\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/5618-3961596\" alt=\"Namecheap: domains and web hosting\" width=\"600\" height=\"500\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://namecheap.pxf.io/i/4039156/3961596/5618\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
+        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://nordvpn.sjv.io/c/4039156/976013/7452\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/7452-976013\" alt=\"NordVPN: keep your Wi-Fi and devices safe online\" width=\"1200\" height=\"1200\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://nordvpn.sjv.io/i/4039156/976013/7452\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
       },
       "related": [
         "review-sign-maker",
         "google-review-qr-code-generator"
-      ]
+      ],
+      "icon": "📶"
     },
     {
       "slug": "review-request-reply-templates",
@@ -168,7 +178,8 @@
         "google-review-link-generator",
         "google-review-qr-code-generator",
         "review-sign-maker"
-      ]
+      ],
+      "icon": "💬"
     },
     {
       "slug": "color-palette-generator",
@@ -187,7 +198,8 @@
         "items": [],
         "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://kittl.pxf.io/c/4039156/1388521/16402\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/16402-1388521\" alt=\"Kittl: design logos, labels and graphics online\" width=\"1440\" height=\"1440\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/1388521/16402\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
       },
-      "related": []
+      "related": [],
+      "icon": "🎨"
     },
     {
       "slug": "color-palette-from-image",
@@ -210,7 +222,8 @@
         "color-palette-generator",
         "color-contrast-checker",
         "favicon-generator"
-      ]
+      ],
+      "icon": "🖼️"
     },
     {
       "slug": "color-contrast-checker",
@@ -233,7 +246,8 @@
         "color-palette-generator",
         "color-palette-from-image",
         "css-gradient-generator"
-      ]
+      ],
+      "icon": "🌗"
     },
     {
       "slug": "favicon-generator",
@@ -256,7 +270,8 @@
         "color-palette-generator",
         "color-contrast-checker",
         "css-gradient-generator"
-      ]
+      ],
+      "icon": "🔖"
     },
     {
       "slug": "css-gradient-generator",
@@ -279,7 +294,8 @@
         "color-palette-generator",
         "color-contrast-checker",
         "favicon-generator"
-      ]
+      ],
+      "icon": "🌈"
     },
     {
       "slug": "landed-cost-calculator",
@@ -296,13 +312,14 @@
       },
       "affiliate": {
         "items": [],
-        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://dhgate.sjv.io/c/4039156/4177653/12108\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/12108-4177653\" alt=\"DHgate: buy wholesale products from suppliers\" width=\"300\" height=\"300\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/4177653/12108\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"><a href=\"https://easyship.ilbqy6.net/c/4039156/713544/10435\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/10435-713544\" alt=\"Easyship: show live shipping rates at checkout. Try it free\" width=\"600\" height=\"600\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/713544/10435\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
+        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://easyship.ilbqy6.net/c/4039156/713544/10435\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/10435-713544\" alt=\"Easyship: show live shipping rates at checkout. Try it free\" width=\"600\" height=\"600\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/713544/10435\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
       },
       "related": [
         "reorder-point-calculator",
         "container-load-calculator",
         "volumetric-weight-calculator"
-      ]
+      ],
+      "icon": "🚢"
     },
     {
       "slug": "reorder-point-calculator",
@@ -319,13 +336,14 @@
       },
       "affiliate": {
         "items": [],
-        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://puzzleio.pxf.io/c/4039156/2057118/25342\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/25342-2057118\" alt=\"Puzzle: accounting software for startups and small businesses\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/2057118/25342\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
+        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://puzzleio.pxf.io/c/4039156/2057118/25342\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/25342-2057118\" alt=\"Puzzle: accounting software for startups and small businesses\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/2057118/25342\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"><a href=\"https://fairfigure.com?fpr=promo\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://d2gdx5nv84sdx2.cloudfront.net/uploads/h47j3khj/marketing_asset/banner/23173/post_3.png\" alt=\"FairFigure: build business credit for your small business\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a></div>"
       },
       "related": [
         "planner",
         "landed-cost-calculator",
         "container-load-calculator"
-      ]
+      ],
+      "icon": "🔁"
     },
     {
       "slug": "container-load-calculator",
@@ -348,7 +366,8 @@
         "volumetric-weight-calculator",
         "landed-cost-calculator",
         "reorder-point-calculator"
-      ]
+      ],
+      "icon": "📦"
     },
     {
       "slug": "volumetric-weight-calculator",
@@ -371,7 +390,8 @@
         "container-load-calculator",
         "landed-cost-calculator",
         "marketplace-fee-profit-calculator"
-      ]
+      ],
+      "icon": "⚖️"
     },
     {
       "slug": "marketplace-fee-profit-calculator",
@@ -394,7 +414,8 @@
         "landed-cost-calculator",
         "volumetric-weight-calculator",
         "reorder-point-calculator"
-      ]
+      ],
+      "icon": "💰"
     },
     {
       "slug": "planner",
@@ -402,7 +423,8 @@
       "category": "sellers-supply-chain",
       "description": "Free stock planner for kits, bundles and spare parts: see what to order, when you run short and what it costs.",
       "status": "live",
-      "app": true
+      "app": true,
+      "icon": "🧩"
     },
     {
       "slug": "podcast-name-generator",
@@ -425,7 +447,8 @@
         "username-generator",
         "band-name-generator",
         "twitch-panel-maker"
-      ]
+      ],
+      "icon": "🎙️"
     },
     {
       "slug": "band-name-generator",
@@ -448,7 +471,8 @@
         "podcast-name-generator",
         "username-generator",
         "twitch-panel-maker"
-      ]
+      ],
+      "icon": "🎸"
     },
     {
       "slug": "twitch-panel-maker",
@@ -471,7 +495,8 @@
         "social-media-image-resizer",
         "username-generator",
         "color-palette-generator"
-      ]
+      ],
+      "icon": "🎮"
     },
     {
       "slug": "social-media-image-resizer",
@@ -494,7 +519,8 @@
         "twitch-panel-maker",
         "color-palette-from-image",
         "favicon-generator"
-      ]
+      ],
+      "icon": "📐"
     },
     {
       "slug": "username-generator",
@@ -517,7 +543,8 @@
         "podcast-name-generator",
         "band-name-generator",
         "twitch-panel-maker"
-      ]
+      ],
+      "icon": "🏷️"
     },
     {
       "slug": "meta-description-generator",
@@ -540,7 +567,8 @@
         "open-graph-preview-generator",
         "utm-link-builder",
         "email-signature-generator"
-      ]
+      ],
+      "icon": "🔎"
     },
     {
       "slug": "email-signature-generator",
@@ -563,7 +591,8 @@
         "meta-description-generator",
         "open-graph-preview-generator",
         "utm-link-builder"
-      ]
+      ],
+      "icon": "✉️"
     },
     {
       "slug": "utm-link-builder",
@@ -586,7 +615,8 @@
         "meta-description-generator",
         "open-graph-preview-generator",
         "email-signature-generator"
-      ]
+      ],
+      "icon": "📊"
     },
     {
       "slug": "freelance-hourly-rate-calculator",
@@ -603,13 +633,14 @@
       },
       "affiliate": {
         "items": [],
-        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://puzzleio.pxf.io/c/4039156/2057118/25342\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/25342-2057118\" alt=\"Puzzle: accounting software for startups and small businesses\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/2057118/25342\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"></div>"
+        "html": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px\"><a href=\"https://puzzleio.pxf.io/c/4039156/2057118/25342\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://a.impactradius-go.com/display-ad/25342-2057118\" alt=\"Puzzle: accounting software for startups and small businesses\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a><img src=\"https://imp.pxf.io/i/4039156/2057118/25342\" width=\"0\" height=\"0\" alt=\"\" style=\"position:absolute;visibility:hidden\" aria-hidden=\"true\"><a href=\"https://fairfigure.com?fpr=promo\" rel=\"sponsored noopener\" target=\"_blank\" style=\"display:block;width:300px;max-width:100%\"><img src=\"https://d2gdx5nv84sdx2.cloudfront.net/uploads/h47j3khj/marketing_asset/banner/23173/post_3.png\" alt=\"FairFigure: build business credit for your small business\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:10px;display:block\"></a></div>"
       },
       "related": [
         "email-signature-generator",
         "utm-link-builder",
         "marketplace-fee-profit-calculator"
-      ]
+      ],
+      "icon": "⏱️"
     },
     {
       "slug": "open-graph-preview-generator",
@@ -632,7 +663,8 @@
         "meta-description-generator",
         "utm-link-builder",
         "social-media-image-resizer"
-      ]
+      ],
+      "icon": "👀"
     }
   ]
 }

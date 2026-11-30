@@ -147,5 +147,6 @@ a.tc:active{transform:scale(.98)}
 
 /* phones and slower devices: calmer background, same look */
 @media (max-width:700px){.wall i{animation:none;filter:blur(55px)}.top{border-radius:22px}.hero{padding-top:40px}}
+.accs { margin-bottom: 28px; }
 @media (prefers-reduced-motion:reduce){.wall i{animation:none}.tc,.search,.chev{transition:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top,.card,.tc,.acc,.search,.sitefoot,.mmp{background:var(--glass2)}}
